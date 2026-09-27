@@ -70,8 +70,8 @@ export function SmartStudyAssistantLive() {
     setBusy("Preparing document");
     setError(null);
     try {
-      if (document) await call<ApiBase>(smartStudyApiConfig.endpoints.delete, [document.document_id]).catch(() => undefined);
       const prepared = await call<PreparedDocument>(smartStudyApiConfig.endpoints.prepare, [file, file.name]);
+      if (document) await call<ApiBase>(smartStudyApiConfig.endpoints.delete, [document.document_id]).catch(() => undefined);
       setDocument(prepared);
       setChat([]);
       setAnswers([]);
@@ -250,9 +250,9 @@ function StudyOutput({ output, answers, setAnswers, busy, gradeQuiz }: { output:
 function OutputLabel({ children }: { children: React.ReactNode }) { return <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">{children}</p>; }
 
 async function call<T extends ApiBase>(apiName: string, inputs: unknown[]): Promise<T> {
-  const { Client } = await import("@gradio/client");
+  const { Client, handle_file } = await import("@gradio/client");
   const client = await Client.connect(smartStudyApiConfig.spaceId);
-  const response = await client.predict(apiName, inputs);
+  const response = await client.predict(apiName, inputs.map((input) => input instanceof File ? handle_file(input) : input));
   const value = Array.isArray(response.data) ? response.data[0] : response.data;
   if (!value || typeof value !== "object") throw new Error("The study service returned an unexpected response.");
   const result = value as T;
@@ -261,8 +261,16 @@ async function call<T extends ApiBase>(apiName: string, inputs: unknown[]): Prom
 }
 
 function messageFrom(error: unknown) {
-  const message = error instanceof Error ? error.message : "The study service could not complete this request.";
-  return /fetch|network|space|queue|connection/i.test(message) ? `${message} The free Hugging Face Space may be waking up; wait a moment and try again.` : message;
+  const details = error && typeof error === "object" ? error as { message?: unknown; title?: unknown } : {};
+  const message = typeof details.message === "string" ? details.message : "The study service could not complete this request.";
+  const title = typeof details.title === "string" ? details.title : "";
+  if (/zerogpu|cuda|worker error|runtimeerror/i.test(`${title} ${message}`)) {
+    return "The document service encountered a runtime error. Please try again after the service recovers; your file has not been prepared.";
+  }
+  if (/fetch|network|connection/i.test(message)) {
+    return "Could not connect to the document service. Check your connection and try again. If this continues, open the Hugging Face demo to check its status.";
+  }
+  return message;
 }
 
 function formatBytes(bytes: number) { return bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`; }

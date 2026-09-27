@@ -1,14 +1,3 @@
-function publicAssetUrl(value: string | undefined, fallback: string) {
-  if (!value?.trim()) return fallback;
-
-  const normalized = value.trim();
-  if (normalized.startsWith("http") || normalized.startsWith("mailto:") || normalized.startsWith("/")) {
-    return normalized;
-  }
-
-  return `/${normalized.replace(/^public\//, "")}`;
-}
-
 export const siteConfig = {
   name: "Mohammad",
   role: "Computer Science Student / AI Systems Builder",
@@ -23,11 +12,11 @@ export const siteConfig = {
     "I build AI-assisted systems, interactive experiences, and product-oriented technical workflows.",
   intro:
     "Computer Science student focused on AI systems, interactive interfaces, and practical product workflows. I care about explainability, implementation details, and interfaces that help people reason through systems.",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@mohammad.dev",
+  email: "mohishaaqq@gmail.com",
   linkedinUrl:
     process.env.NEXT_PUBLIC_LINKEDIN_URL ??
     "https://www.linkedin.com/",
-  resumeUrl: publicAssetUrl(process.env.NEXT_PUBLIC_RESUME_URL, "/resume-mohammad.pdf")
+  resumeUrl: "/resume-mohammad.pdf?v=cc75c5d94981"
 } as const;
 
 export const navigation = [
