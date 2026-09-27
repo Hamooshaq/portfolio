@@ -1,5 +1,5 @@
 export interface LiveDeployment {
-  id: "forecasting" | "deepfake" | "crowd";
+  id: "forecasting" | "deepfake" | "crowd" | "smart-study";
   label: string;
   provider: "Render" | "Hugging Face Spaces";
   runtime: string;
@@ -46,5 +46,16 @@ export const liveDeployments = {
       "https://hamooshaq-crowd-detection.hf.space"
     ),
     coldStartNote: "The Space loads model weights on first prediction. Medium-size images are recommended."
+  },
+  smartStudy: {
+    id: "smart-study",
+    label: "Open Smart Study Assistant Space",
+    provider: "Hugging Face Spaces",
+    runtime: "Gradio API / BGE-M3 / FAISS / Qwen3",
+    url: externalUrlWithFallback(
+      process.env.NEXT_PUBLIC_SMART_STUDY_SPACE_URL,
+      "https://hamooshaq-smart-study-assistant-demo.hf.space"
+    ),
+    coldStartNote: "The free Space may need time to wake and load BGE-M3 before the first document is prepared."
   }
 } satisfies Record<string, LiveDeployment>;
