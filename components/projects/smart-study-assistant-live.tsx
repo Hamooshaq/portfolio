@@ -250,8 +250,11 @@ function StudyOutput({ output, answers, setAnswers, busy, gradeQuiz }: { output:
 function OutputLabel({ children }: { children: React.ReactNode }) { return <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">{children}</p>; }
 
 async function call<T extends ApiBase>(apiName: string, inputs: unknown[]): Promise<T> {
-  const { Client, handle_file } = await import("@gradio/client");
-  const client = await Client.connect(smartStudyApiConfig.spaceId);
+  const [{ PublicSpaceClient }, { handle_file }] = await Promise.all([
+    import("@/lib/public-space-client"),
+    import("@gradio/client")
+  ]);
+  const client = await PublicSpaceClient.connect(smartStudyApiConfig.spaceId);
   const response = await client.predict(apiName, inputs.map((input) => input instanceof File ? handle_file(input) : input));
   const value = Array.isArray(response.data) ? response.data[0] : response.data;
   if (!value || typeof value !== "object") throw new Error("The study service returned an unexpected response.");
