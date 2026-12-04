@@ -43,6 +43,8 @@ export function CrowdDetectionCaseStudy() {
       return;
     }
 
+    if (file.size > 10 * 1024 * 1024) { setError("Choose a file smaller than 10 MB for this public demo."); return; }
+
     setIsRunning(true);
     setError(null);
 
@@ -254,9 +256,9 @@ function UploadWorkbench({ result }: { result: UploadResult | null }) {
       </div>
       <div className="space-y-5">
         <ComparisonPanel
-          baseline={result.baselineCount ?? 0}
+          baseline={result.baselineCount}
           advanced={result.advancedCount ?? 0}
-          groundTruth={result.advancedCount ?? 0}
+          groundTruth={null}
         />
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-sm font-semibold text-slate-950">Live Space response</p>
@@ -284,18 +286,18 @@ function ComparisonPanel({
   advanced,
   groundTruth
 }: {
-  baseline: number;
+  baseline: number | null;
   advanced: number;
-  groundTruth: number;
+  groundTruth: number | null;
 }) {
-  const max = Math.max(baseline, advanced, groundTruth, 1);
+  const max = Math.max(baseline ?? 0, advanced, groundTruth ?? 0, 1);
 
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
       <p className="text-sm font-semibold text-slate-950">Baseline vs advanced</p>
       <div className="mt-5 space-y-4">
-        <Bar label="Ground truth / target" value={groundTruth} max={max} />
-        <Bar label="CSRNet baseline" value={baseline} max={max} tone="muted" />
+        {groundTruth !== null ? <Bar label="Ground truth / target" value={groundTruth} max={max} /> : <p className="text-xs text-slate-500">Ground truth is unknown for uploaded images.</p>}
+        {baseline !== null ? <Bar label="CSRNet baseline" value={baseline} max={max} tone="muted" /> : <p className="text-xs text-slate-500">Baseline was not requested.</p>}
         <Bar label="AdvancedCSRNet" value={advanced} max={max} tone="strong" />
       </div>
     </div>
@@ -303,10 +305,11 @@ function ComparisonPanel({
 }
 
 async function predictWithHuggingFace(file: File, showBaseline: boolean, overlayAlpha: number): Promise<UploadResult> {
-  const { Client } = await import("@gradio/client");
-  const client = await Client.connect(crowdApiConfig.spaceId);
+  const { PublicSpaceClient } = await import("@/lib/public-space-client");
+  const { handle_file } = await import("@gradio/client");
+  const client = await PublicSpaceClient.connect(crowdApiConfig.spaceId);
   const response = await client.predict(crowdApiConfig.apiName, {
-    image: file,
+    image: handle_file(file),
     show_baseline: showBaseline,
     overlay_alpha: overlayAlpha
   });

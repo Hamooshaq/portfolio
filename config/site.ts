@@ -1,29 +1,22 @@
 export const siteConfig = {
   name: "Mohammad",
-  role: "Computer Science Student / AI Systems Builder",
-  identity: [
-    "Computer Science Student",
-    "AI Systems Builder",
-    "Creative Technologist",
-    "Interactive Developer",
-    "Technical Product Thinker"
-  ],
+  role: "Full-Stack Software Developer & AI Engineer",
+  identity: ["Full-Stack Software Developer", "AI Engineer"],
   positioning:
-    "I build AI-assisted systems, interactive experiences, and product-oriented technical workflows.",
+    "I build websites, business applications, and AI-powered tools that people can actually use.",
   intro:
-    "Computer Science student focused on AI systems, interactive interfaces, and practical product workflows. I care about explainability, implementation details, and interfaces that help people reason through systems.",
+    "Final-year Computer Science student at BINUS University, specializing in Artificial Intelligence. My work connects responsive interfaces, backend services, databases, and practical AI integration.",
   email: "mohishaaqq@gmail.com",
+  githubUrl: "https://github.com/Hamooshaq",
   linkedinUrl:
-    process.env.NEXT_PUBLIC_LINKEDIN_URL ??
-    "https://www.linkedin.com/",
-  resumeUrl: "/resume-mohammad.pdf?v=cc75c5d94981"
+    process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ||
+    "https://www.linkedin.com/in/mohammad-mohammad-96b035201/",
+  resumeUrl: "/resume",
 } as const;
-
 export const navigation = [
-  { label: "Work", href: "#selected-work" },
-  { label: "AI Systems", href: "#ai-systems" },
-  { label: "Product", href: "#product-work" },
-  { label: "GitHub", href: "#github" },
-  { label: "Notes", href: "#notes" },
-  { label: "Contact", href: "#contact" }
+  { label: "Work", href: "/#selected-work" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/#about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Let’s talk ↗", href: "/#contact" },
 ] as const;

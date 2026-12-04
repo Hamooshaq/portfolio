@@ -40,6 +40,8 @@ export function AIExperiments() {
       return;
     }
 
+    if (file.size > 30 * 1024 * 1024) { setError("Choose a file smaller than 30 MB for this public demo."); return; }
+
     setIsRunning(true);
     setError(null);
 
@@ -262,10 +264,11 @@ async function predictWithHuggingFace(
     throw new Error("No video selected.");
   }
 
-  const { Client } = await import("@gradio/client");
-  const client = await Client.connect(deepfakeApiConfig.spaceId);
+  const { PublicSpaceClient } = await import("@/lib/public-space-client");
+  const { handle_file } = await import("@gradio/client");
+  const client = await PublicSpaceClient.connect(deepfakeApiConfig.spaceId);
   const response = await client.predict(deepfakeApiConfig.apiName, {
-    video_file: file,
+    video_file: handle_file(file),
     true_label: trueLabel,
     use_crop: useCrop,
     frame_count: frames,

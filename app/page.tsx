@@ -1,10 +1,6 @@
 import { PortfolioHome } from "@/components/portfolio-home";
-import { getGitHubData } from "@/lib/github";
-
+import { publishedProjects } from "@/lib/cms/public";
 export const dynamic = "force-dynamic";
-
 export default async function Home() {
-  const githubData = await getGitHubData();
-
-  return <PortfolioHome githubData={githubData} />;
+  return <PortfolioHome projects={await publishedProjects()} />;
 }

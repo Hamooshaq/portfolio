@@ -9,3 +9,11 @@ output/
 **/*.pt
 **/*.pth
 **/*.zip
+
+crowd-detection/
+ghost-night-mobile/
+.env*
+!.env.example
+
+.checkpoints/
+.cms-test/

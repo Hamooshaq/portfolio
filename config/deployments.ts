@@ -20,10 +20,10 @@ export const liveDeployments = {
   forecasting: {
     id: "forecasting",
     label: "Open Streamlit planner",
-    provider: "Render",
+    provider: "Hugging Face Spaces",
     runtime: "Streamlit / Python",
-    url: externalUrl(process.env.NEXT_PUBLIC_FORECASTING_APP_URL),
-    coldStartNote: "Render free services can sleep after inactivity. First load may take a moment."
+    url: externalUrlWithFallback(process.env.NEXT_PUBLIC_FORECASTING_APP_URL, "https://hamooshaq-forecasting-planner.hf.space"),
+    coldStartNote: "Free services can sleep after inactivity. First load may take a moment."
   },
   deepfake: {
     id: "deepfake",
@@ -51,7 +51,7 @@ export const liveDeployments = {
     id: "smart-study",
     label: "Open Smart Study Assistant Space",
     provider: "Hugging Face Spaces",
-    runtime: "Gradio API / BGE-M3 / FAISS / Qwen3",
+    runtime: "Gradio API / BGE-M3 / FAISS / local Qwen2.5",
     url: externalUrlWithFallback(
       process.env.NEXT_PUBLIC_SMART_STUDY_SPACE_URL,
       "https://hamooshaq-smart-study-assistant-demo.hf.space"

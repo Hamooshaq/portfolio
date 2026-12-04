@@ -1,24 +1,24 @@
 export const productWork = [
   {
-    title: "Wessky",
-    role: "CTO / Technical & Creative Direction",
+    title: "Wessky.co",
+    role: "Co-Founder & CTO",
     focus:
-      "Brand system thinking, digital presence direction, and interaction strategy for a sharper web identity.",
+      "Leading technical direction for a digital-first streetwear brand, including web development, product systems, and digital customer experience.",
     details: [
-      "Translate brand direction into interface decisions.",
-      "Explore technical feasibility for web interactions.",
-      "Balance visual identity with implementation constraints."
+      "Develop and maintain the brand's web presence and digital product experience.",
+      "Translate business and brand requirements into practical technical solutions.",
+      "Support product launches through web, e-commerce, and digital workflows."
     ]
   },
   {
     title: "Kopi Rute",
-    role: "CTO / Technical & Creative Direction",
+    role: "Founder & CTO",
     focus:
-      "Cafe product direction combining brand mood, route-based storytelling, and practical digital experience planning.",
+      "Led technical and digital product development for a coffee business, connecting operational needs with web systems and product workflows.",
     details: [
-      "Shape customer-facing web concepts.",
-      "Connect brand narrative with product flows.",
-      "Think through newsletter, content, and lightweight operational touchpoints."
+      "Developed concepts for customer-facing and operational digital systems.",
+      "Explored POS, inventory, and data-driven operational workflows.",
+      "Connected business requirements with practical technical implementation."
     ]
   }
 ] as const;

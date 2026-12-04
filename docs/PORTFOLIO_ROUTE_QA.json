@@ -1,0 +1,100 @@
+{
+  "mode": "Local production build, static published snapshot; hosted CMS not configured",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/full-stack",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/business",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/ai",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/resume",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/work/forma",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/work/reserva",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/work/workbase",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/work/wessky",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/demos/archlink",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/demos/kopi-rute",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/demos/study",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/demos/inventory",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/demos/crowd",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/demos/deepfake",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/dashboard",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "applicationError": false
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "applicationError": false
+    }
+  ]
+}

@@ -2,25 +2,34 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navigation, siteConfig } from "@/config/site";
-import { useOrchestrationStore } from "@/store/orchestration-store";
 
 export function SiteHeader() {
-  const progress = useOrchestrationStore((state) => state.progress);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-[#f7f6f2]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
-          href="#hero"
+          href="/"
           onClick={() => setIsMenuOpen(false)}
           className="font-semibold tracking-[-0.02em] text-slate-950"
         >
           {siteConfig.name}
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-1 md:flex"
+        >
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -33,13 +42,19 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsMenuOpen((current) => !current)}
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm md:hidden"
         >
-          {isMenuOpen ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
+          {isMenuOpen ? (
+            <X aria-hidden className="h-5 w-5" />
+          ) : (
+            <Menu aria-hidden className="h-5 w-5" />
+          )}
         </button>
       </div>
       {isMenuOpen ? (
@@ -60,12 +75,6 @@ export function SiteHeader() {
           ))}
         </nav>
       ) : null}
-      <div className="h-px bg-slate-200">
-        <div
-          className="h-px bg-slate-950 transition-[width] duration-150"
-          style={{ width: `${Math.round(progress * 100)}%` }}
-        />
-      </div>
     </header>
   );
 }

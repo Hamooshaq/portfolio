@@ -2,30 +2,30 @@ import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
-  title: "Mohammad — AI Systems Portfolio",
+  title: "Mohammad — Full-Stack Software Developer & AI Engineer",
   description:
-    "Professional interactive portfolio for Mohammad, a Computer Science student building AI-assisted systems, interactive interfaces, and product-oriented technical workflows.",
-  metadataBase: new URL("https://mohammad.dev"),
+    "Websites, business applications, backend services, and practical AI integration. Explore Mohammad’s software projects and get in touch for freelance, contract, and engineering opportunities.",
+  metadataBase: new URL("https://portfolio-umber-chi-69.vercel.app"),
   openGraph: {
-    title: "Mohammad — AI Systems Portfolio",
+    title: "Mohammad — Full-Stack Software Developer & AI Engineer",
     description:
-      "AI systems, technical case studies, GitHub activity, product direction, and implementation notes from Mohammad.",
-    type: "website"
+      "Full-stack software projects, business applications, and AI engineering by Mohammad.",
+    type: "website",
   },
   icons: {
-    icon: "/icon.svg"
-  }
+    icon: "/icon.svg",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#050507"
+  themeColor: "#f5f4ef",
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {

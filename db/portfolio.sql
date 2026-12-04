@@ -1,0 +1,28 @@
+CREATE SCHEMA IF NOT EXISTS portfolio;
+CREATE TABLE IF NOT EXISTS portfolio.projects (
+ id uuid PRIMARY KEY, slug text UNIQUE NOT NULL, visibility text NOT NULL CHECK (visibility IN ('draft','published','archived')),
+ position integer NOT NULL DEFAULT 0, version integer NOT NULL DEFAULT 1, content jsonb NOT NULL,
+ updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS portfolio.sessions (token_hash text PRIMARY KEY, expires_at timestamptz NOT NULL, credential_version text NOT NULL);
+CREATE TABLE IF NOT EXISTS portfolio.rate_limits (key text PRIMARY KEY, count integer NOT NULL, expires_at timestamptz NOT NULL);
+CREATE TABLE IF NOT EXISTS portfolio.media (id uuid PRIMARY KEY, body bytea NOT NULL, alt text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), CHECK (octet_length(body)<=2000000));
+CREATE INDEX IF NOT EXISTS projects_visibility_position ON portfolio.projects (visibility,position);
+-- Serialize media budget updates so concurrent uploads cannot exceed the cap.
+CREATE TABLE IF NOT EXISTS portfolio.media_budget (singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), bytes bigint NOT NULL DEFAULT 0 CHECK(bytes BETWEEN 0 AND 50000000));
+INSERT INTO portfolio.media_budget(singleton,bytes) SELECT true,COALESCE(sum(octet_length(body)),0) FROM portfolio.media ON CONFLICT(singleton) DO NOTHING;
+CREATE OR REPLACE FUNCTION portfolio.enforce_media_budget() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF TG_OP='INSERT' THEN
+  UPDATE portfolio.media_budget SET bytes=bytes+octet_length(NEW.body) WHERE singleton AND bytes+octet_length(NEW.body)<=50000000;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Portfolio media budget exceeded' USING ERRCODE='P0001'; END IF;
+  RETURN NEW;
+ ELSIF TG_OP='DELETE' THEN
+  UPDATE portfolio.media_budget SET bytes=bytes-octet_length(OLD.body) WHERE singleton;
+  RETURN OLD;
+ END IF;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS media_budget_guard ON portfolio.media;
+CREATE TRIGGER media_budget_guard BEFORE INSERT OR DELETE ON portfolio.media FOR EACH ROW EXECUTE FUNCTION portfolio.enforce_media_budget();

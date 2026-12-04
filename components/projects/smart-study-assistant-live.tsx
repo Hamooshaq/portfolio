@@ -62,7 +62,14 @@ export function SmartStudyAssistantLive() {
   const [error, setError] = useState<string | null>(null);
   const chatEnd = useRef<HTMLDivElement>(null);
 
-  useEffect(() => chatEnd.current?.scrollIntoView({ behavior: "smooth" }), [chat]);
+  useEffect(() => {
+    if (chat.length > 0) chatEnd.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [chat]);
+
+  async function loadSample() {
+    setBusy("Loading sample"); setError(null);
+    try { const response = await fetch("/samples/machine-learning-notes.pdf"); if (!response.ok) throw new Error("Sample is unavailable."); setFile(new File([await response.blob()], "machine-learning-notes.pdf", {type:"application/pdf"})); } catch (e) { setError(messageFrom(e)); } finally { setBusy(null); }
+  }
 
   async function prepare() {
     if (!file) return setError("Choose a PDF or PPTX document first.");
@@ -174,7 +181,7 @@ export function SmartStudyAssistantLive() {
               <p>This native portfolio experience preserves the original app&apos;s upload-once workflow, grounded chat, page or slide citations, summary, flashcards, quiz, and grading.</p>
             </SectionHeading>
             <LiveDeploymentLauncher deployment={liveDeployments.smartStudy} />
-            <p className="mt-4 text-xs leading-5 text-slate-500">Cloud adaptation: temporary sessions replace local accounts and permanent history. The original app&apos;s authentication, persistence, activity tracking, and optional vision analysis remain local-only.</p>
+            <p className="mt-4 text-xs leading-5 text-slate-500">Chat and summaries run on a compact local Qwen model. Flashcards and quizzes use exact-source cloze exercises, not generated claims. Cloud adaptation: temporary sessions replace local accounts and permanent history. The original app&apos;s authentication, persistence, activity tracking, and optional vision analysis remain local-only.</p>
           </div>
 
           <div className="rounded-3xl bg-[#102d43] p-5 text-white sm:p-6">
@@ -182,6 +189,7 @@ export function SmartStudyAssistantLive() {
               <UploadCloud className="mt-1 h-5 w-5 text-cyan-300" />
               <div><p className="font-semibold">Prepare once, ask many questions</p><p className="mt-1 text-sm leading-6 text-white/60">Embeddings are created once and reused through an explicit temporary document ID.</p></div>
             </div>
+            <button type="button" onClick={() => void loadSample()} disabled={Boolean(busy)} className="mt-4 text-sm text-cyan-200 underline">Use sample study notes</button>
             <label className="mt-5 block rounded-2xl border border-dashed border-white/20 bg-white/[0.05] p-4">
               <span className="text-sm font-medium">PDF or PPTX · maximum 15 MB</span>
               <input type="file" accept={ACCEPTED_TYPES} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setError(null); }} className="mt-3 block w-full text-xs text-white/60 file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#102d43]" />

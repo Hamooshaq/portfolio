@@ -35,3 +35,19 @@ output/
 !deploy/deepfake-space/artifacts/model_final.pt
 !deploy/crowd-space/artifacts/legacy_stage2_advanced_best.pt
 !deploy/crowd-space/artifacts/baseline_best.pt
+
+# Forecasting HF Space ships small sample CSVs for the live planner API.
+!deploy/forecasting-space/
+!deploy/forecasting-space/forecasting-planner/
+!deploy/forecasting-space/forecasting-planner/data/
+!deploy/forecasting-space/forecasting-planner/data/raw/
+!deploy/forecasting-space/forecasting-planner/data/raw/*.csv
+!deploy/forecasting-space/forecasting-planner/data/reference/
+!deploy/forecasting-space/forecasting-planner/data/reference/*.csv
+
+.vercel/
+
+.checkpoints/
+.cms-test/
+
+*.tsbuildinfo

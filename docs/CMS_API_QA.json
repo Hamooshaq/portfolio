@@ -1,0 +1,77 @@
+{
+  "environment": "Isolated localhost development PGlite, not production Neon",
+  "results": [
+    {
+      "name": "Anonymous admin API rejected",
+      "pass": true
+    },
+    {
+      "name": "Cross-origin mutation rejected",
+      "pass": true
+    },
+    {
+      "name": "Admin sign in",
+      "pass": true
+    },
+    {
+      "name": "Create draft",
+      "pass": true
+    },
+    {
+      "name": "Draft excluded from public route",
+      "pass": true
+    },
+    {
+      "name": "Private preview rejects anonymous access",
+      "pass": true
+    },
+    {
+      "name": "Authenticated preview works",
+      "pass": true
+    },
+    {
+      "name": "Real image upload",
+      "pass": true
+    },
+    {
+      "name": "Unpublished media denied anonymously",
+      "pass": true
+    },
+    {
+      "name": "Forged image payload rejected",
+      "pass": true
+    },
+    {
+      "name": "Publish project",
+      "pass": true
+    },
+    {
+      "name": "Published page immediately available",
+      "pass": true
+    },
+    {
+      "name": "Published media publicly available",
+      "pass": true
+    },
+    {
+      "name": "Stale update rejected",
+      "pass": true
+    },
+    {
+      "name": "Unpublish removes public route",
+      "pass": true
+    },
+    {
+      "name": "Unpublish removes public media access",
+      "pass": true
+    },
+    {
+      "name": "Changes persist across requests",
+      "pass": true
+    },
+    {
+      "name": "Logout revokes session",
+      "pass": true
+    }
+  ]
+}

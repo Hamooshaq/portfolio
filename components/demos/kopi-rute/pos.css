@@ -1,0 +1,437 @@
+.kopi-app {
+  --ink: #292a20;
+  --accent: #3d543c;
+  background: #f7f5ef;
+  color: var(--ink);
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+.kopi-app * {
+  box-sizing: border-box;
+}
+.kopi-notice {
+  background: #293c2b;
+  color: #f4f5e8;
+  padding: 10px 24px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.kopi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 4%;
+  border-bottom: 1px solid #deded1;
+}
+.kopi-header > a:last-child {
+  font-size: 13px;
+}
+.kopi-logo {
+  font:
+    700 32px Georgia,
+    serif;
+  letter-spacing: -2px;
+}
+.kopi-logo span {
+  display: block;
+  font:
+    9px Arial,
+    sans-serif;
+  letter-spacing: 3px;
+  margin-top: 7px;
+}
+.kopi-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  max-width: 1600px;
+  margin: auto;
+}
+.kopi-sidebar {
+  padding: 42px 24px;
+  border-right: 1px solid #deded1;
+}
+.kopi-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #6c715c;
+}
+.kopi-sidebar nav {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 90px;
+}
+.kopi-sidebar nav button {
+  padding: 14px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 8px;
+}
+.kopi-sidebar nav button[aria-current] {
+  background: var(--accent);
+  color: white;
+}
+.kopi-sidebar p {
+  font:
+    22px/1.3 Georgia,
+    serif;
+}
+.kopi-sidebar small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 20px;
+  color: #666;
+}
+.kopi-reset {
+  margin-top: 25px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.kopi-main {
+  padding: 40px;
+  min-width: 0;
+}
+.kopi-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 34px;
+}
+.kopi-title h1 {
+  font:
+    clamp(26px, 3vw, 40px)/1.2 Georgia,
+    serif;
+  margin: 12px 0;
+}
+.kopi-status {
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid #ccd4c5;
+  border-radius: 40px;
+  padding: 8px 12px;
+}
+.kopi-register {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 28px;
+}
+.kopi-app label {
+  font-size: 12px;
+  display: grid;
+  gap: 9px;
+}
+.kopi-app input,
+.kopi-app select {
+  background: white;
+  border: 1px solid #dcded2;
+  border-radius: 6px;
+  padding: 12px;
+  width: 100%;
+  color: var(--ink);
+}
+.kopi-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.kopi-product {
+  border: 1px solid #e0e1d7;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+}
+.kopi-product:disabled {
+  opacity: 0.5;
+}
+.kopi-cup {
+  height: 125px;
+  background: #e5e7d6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.kopi-cup > span {
+  font:
+    100px Georgia,
+    serif;
+  line-height: 0.5;
+  color: #65705a;
+}
+.kopi-cup small {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.kopi-cup.tone-1 {
+  background: #eee0cb;
+}
+.kopi-cup.tone-2 {
+  background: #e2d9cc;
+}
+.kopi-cup.tone-3 {
+  background: #d6dfc9;
+}
+.kopi-product-meta {
+  padding: 18px;
+  display: grid;
+  gap: 9px;
+}
+.kopi-product-meta strong {
+  font:
+    20px Georgia,
+    serif;
+}
+.kopi-product-meta span {
+  font-size: 13px;
+}
+.kopi-product-meta small {
+  font-size: 10px;
+  color: #72776b;
+}
+.kopi-order {
+  background: white;
+  padding: 24px;
+  border: 1px solid #deded1;
+  border-radius: 10px;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+.kopi-order h2 {
+  font:
+    25px/1.2 Georgia,
+    serif;
+  margin: 14px 0 24px;
+}
+.kopi-empty {
+  color: #777e6c;
+  padding: 25px 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.kopi-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+  font-size: 12px;
+}
+.kopi-line > div {
+  flex: 1;
+}
+.kopi-line small {
+  display: block;
+  margin-top: 6px;
+  color: #777;
+}
+.kopi-line input {
+  width: 58px;
+  padding: 8px;
+}
+.kopi-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0;
+  font-size: 16px;
+}
+.kopi-primary {
+  background: var(--accent);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.kopi-order > .kopi-primary {
+  width: 100%;
+  margin: 20px 0;
+}
+.kopi-app button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.kopi-order > small {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #777;
+}
+.kopi-receipt {
+  background: #edf4e7;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+.kopi-receipt p {
+  margin: 8px 0;
+}
+.kopi-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  gap: 15px;
+}
+.kopi-toolbar h2 {
+  font:
+    27px Georgia,
+    serif;
+}
+.kopi-toolbar p {
+  font-size: 13px;
+}
+.kopi-table-wrap {
+  overflow: auto;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.kopi-app table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  text-align: left;
+  font-size: 13px;
+}
+.kopi-app th,
+.kopi-app td {
+  padding: 18px;
+  border-bottom: 1px solid #e8e8e0;
+}
+.kopi-app thead {
+  background: #eceee4;
+  font-size: 11px;
+}
+.kopi-app th small {
+  display: block;
+  font-weight: 400;
+  margin-top: 7px;
+  font-size: 10px;
+}
+.kopi-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.kopi-stats article {
+  background: #e8ecdf;
+  padding: 25px;
+  border-radius: 8px;
+  display: grid;
+  gap: 15px;
+}
+.kopi-stats span {
+  font-size: 12px;
+}
+.kopi-stats strong {
+  font:
+    30px Georgia,
+    serif;
+}
+.kopi-form {
+  background: #ebeee3;
+  padding: 25px;
+  border-radius: 10px;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+  max-width: 600px;
+}
+.kopi-form h2 {
+  font:
+    26px Georgia,
+    serif;
+}
+.kopi-error {
+  background: #ffe6df;
+  color: #8d2b1e;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+.kopi-app :focus-visible {
+  outline: 3px solid #bc7735;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .kopi-layout {
+    grid-template-columns: 160px 1fr;
+  }
+  .kopi-main {
+    padding: 25px;
+  }
+  .kopi-register {
+    grid-template-columns: 1fr;
+  }
+  .kopi-order {
+    position: static;
+  }
+  .kopi-sidebar {
+    padding: 30px 15px;
+  }
+}
+@media (max-width: 650px) {
+  .kopi-layout {
+    display: block;
+  }
+  .kopi-sidebar {
+    padding: 12px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .kopi-sidebar > span,
+  .kopi-sidebar p,
+  .kopi-sidebar small {
+    display: none;
+  }
+  .kopi-sidebar nav {
+    display: flex;
+    margin: 0;
+    gap: 5px;
+  }
+  .kopi-sidebar nav button {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .kopi-reset {
+    margin-top: 12px;
+  }
+  .kopi-main {
+    padding: 25px 18px;
+  }
+  .kopi-title {
+    display: block;
+  }
+  .kopi-status {
+    display: inline-block;
+  }
+  .kopi-products {
+    gap: 10px;
+  }
+  .kopi-product-meta {
+    padding: 14px;
+  }
+  .kopi-product-meta strong {
+    font-size: 18px;
+  }
+  .kopi-stats {
+    grid-template-columns: 1fr;
+  }
+  .kopi-header {
+    padding: 22px;
+  }
+  .kopi-header > a:last-child {
+    font-size: 11px;
+  }
+  .kopi-cup {
+    height: 110px;
+  }
+}
