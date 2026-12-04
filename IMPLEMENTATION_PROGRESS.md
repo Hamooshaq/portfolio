@@ -63,3 +63,6 @@ The latest owner request supersedes the WESSKY assignment above. All showcased a
 - No new cloud resource, billing change, showcased-app modification or production deployment occurred.
 - Storage observations: PGlite dependency ~27 MB, isolated QA data ~39 MB, screenshots under 1 MB. Existing node_modules totals ~586 MB and .next ~361 MB after verification; their pre-task totals were not measured, so these are not claimed as incremental growth. No models, datasets or duplicate repositories downloaded.
 - Resume: inspect current Git state; do not rebuild completed CMS. Read `docs/PORTFOLIO_CMS.md` and test reports. Secure local checkpoints and QA credentials are ignored, never deployment inputs. Ask only for the outstanding external resource/hosting approval.
+
+- Git milestone: `edefc23` captures the previously uncommitted editorial foundation together with the CMS and commercial integration. Existing unrelated deployment/source changes remain untouched and uncommitted. No push was performed.
+- Agent-started development/production servers and the isolated screenshot browser were stopped after verification.

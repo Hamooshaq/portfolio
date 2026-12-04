@@ -229,6 +229,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "archlink",
+    projectType: "demonstration",
     title: "Archlink",
     label: "Marketplace & project workspace",
     category: ["full-stack", "business"],
@@ -265,6 +266,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "smart-study",
+    projectType: "academic",
     title: "Smart Study Assistant",
     label: "Full-stack application / AI integration",
     category: ["full-stack", "ai"],
@@ -303,6 +305,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "kopi-rute",
+    projectType: "business",
     title: "Kopi Rute",
     label: "Historical business / operations software",
     category: ["business", "full-stack"],
@@ -340,6 +343,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "inventory-planner",
+    projectType: "academic",
     title: "Demand & Inventory Planner",
     label: "Business intelligence / decision support",
     category: ["business", "ai"],
@@ -378,6 +382,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "crowd",
+    projectType: "personal",
     title: "Crowd Density Estimation",
     label: "Computer vision / spatial analytics",
     category: ["ai"],
@@ -415,6 +420,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "deepfake",
+    projectType: "personal",
     title: "Video Authenticity Research",
     label: "Computer vision / model serving",
     category: ["ai"],
