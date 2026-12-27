@@ -962,7 +962,7 @@ body{background:var(--paper);color:var(--ink)}
 .personal-name span{color:var(--muted);font-weight:500}
 .portfolio-hero .hero-entrance{font-family:var(--font-sans);font-weight:650;max-width:15ch;font-size:clamp(3.15rem,5.5vw,6.3rem);line-height:.99;letter-spacing:-.067em;text-wrap:balance;margin:0;animation:none}
 .personal-role{font-size:clamp(17px,1.6vw,22px);font-weight:600;margin-top:27px}
-.personal-hero .hero-description{font-size:17px;max-width:57ch;line-height:1.65;color:var(--muted);margin:13px 0 0}
+.personal-hero .hero-description{justify-self:start;text-align:left;font-size:17px;max-width:57ch;line-height:1.65;color:var(--muted);margin:13px 0 0}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:26px}
 .primary-action{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:13px 20px;min-height:46px;border-radius:2px;font-weight:650;font-size:14px;box-shadow:none;transition:background .15s}
 .primary-action:hover{background:#16432c;transform:none}
@@ -1035,3 +1035,9 @@ body{background:var(--paper);color:var(--ink)}
 .resume-entry{display:grid;grid-template-columns:minmax(130px,.33fr) minmax(0,1fr);gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
 .resume-entry .resume-date{margin-top:5px}.resume-entry h3{margin-top:0}
 @media(max-width:600px){.resume-entry{grid-template-columns:1fr;gap:0}.resume-entry .resume-date{margin:0 0 4px}}
+
+/* One clear CV action; keep the contact information and portrait in their existing hierarchy. */
+.resume-hero .resume-downloads{display:flex;align-items:flex-start;justify-content:flex-start;padding:0;margin:24px 0 0;background:transparent}
+.resume-hero .resume-downloads .primary-action{width:auto;max-width:100%;padding:13px 20px;font-size:14px;text-align:left}
+.resume-hero .resume-contact{overflow-wrap:anywhere}
+@media(max-width:480px){.resume-hero{gap:14px}.resume-hero h1{font-size:clamp(30px,8vw,42px)}.resume-hero .resume-downloads{margin-top:20px}.resume-hero .resume-downloads .primary-action{padding:12px 16px}.resume-hero .case-lead{font-size:16px}}

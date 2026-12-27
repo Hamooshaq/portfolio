@@ -9,3 +9,5 @@ Signature: alternating wide/compact project evidence and a quiet rule-based edit
 Use a single warm paper surface, muted readable text, forest accent, fine separators, consistent 4px spacing increments, real project screenshots, explicit project provenance and the original portrait. No decorative numbers or invented metrics. Navigation and language switching are functional; headings remain legible on narrow screens. Motion is reduced to short hover feedback. CMS is a working administration surface with sections for projects, profile/site copy, resumes, media and backups. All previous project visibility, routes, and provenance are preserved.
 
 Informed by Damir Sokolovsky's Unslop skill (@heydamir, CC BY 4.0) and the user's METZ Design Director skill; original implementation.
+
+The public resume has exactly one main CV download. The CMS publishes the owner’s own approved PDF; older and role-specific database records are preserved, but alternate resumes are not linked on the public page. No redesign of the owner’s PDF is required.

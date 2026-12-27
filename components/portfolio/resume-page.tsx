@@ -6,7 +6,7 @@ import { useSiteSettings } from "./settings-context";
 import { useLocale } from "@/lib/i18n/context";
 import { localizeProject } from "@/lib/i18n/project";
 import type { PortfolioProject } from "@/config/portfolio";
-export function ResumePage({ projects, cvUrls }: { projects: PortfolioProject[]; cvUrls: Record<"portfolio" | "full-stack" | "ai-engineer", string>; }) {
+export function ResumePage({ projects, cvUrl }: { projects: PortfolioProject[]; cvUrl: string }) {
   const { locale, t, href } = useLocale();
   const settings = useSiteSettings();
   const resume = settings.resume[locale];
@@ -24,6 +24,11 @@ export function ResumePage({ projects, cvUrls }: { projects: PortfolioProject[];
               <a href={settings.githubUrl}>GitHub</a>
               <a href={settings.linkedinUrl}>LinkedIn</a>
             </div>
+            <div className="resume-downloads">
+              <a className="primary-action" href={cvUrl} download>
+                {t("Download CV (PDF)", "Unduh CV (PDF)")} ↓
+              </a>
+            </div>
           </div>
           <Image
             src={settings.portraitUrl}
@@ -34,22 +39,6 @@ export function ResumePage({ projects, cvUrls }: { projects: PortfolioProject[];
             className="resume-portrait"
           />
         </div>
-        <div className="resume-downloads">
-          {cvUrls.portfolio ? (
-            <a className="primary-action" href={cvUrls.portfolio} download>
-              {t("Portfolio CV · PDF", "CV portofolio · PDF")} ↓
-            </a>
-          ) : null}
-          <a className="resume-download-link" href={cvUrls["full-stack"]} download>
-            Full-Stack Developer · ATS PDF ↓
-          </a>
-          <a className="resume-download-link" href={cvUrls["ai-engineer"]} download>
-            AI Engineer · ATS PDF ↓
-          </a>
-        </div>
-        <p className="resume-download-note">
-          {t("The role-specific ATS resumes are single-column, text-based PDFs without a photo. The portfolio CV includes a portrait.", "CV ATS per posisi menggunakan PDF satu kolom berbasis teks tanpa foto. CV portofolio menggunakan foto profil.")}
-        </p>
         <section>
           <h2>{t("Profile", "Profil")}</h2>
           <p>{settings[locale].profile}</p>

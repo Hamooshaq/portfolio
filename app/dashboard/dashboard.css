@@ -310,3 +310,7 @@
 .cms-resume-entry{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
 .cms input[type=checkbox]{display:inline-block;width:auto;margin-right:8px}
 @media(max-width:720px){.cms-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cms-cv-slots--primary{grid-template-columns:minmax(0,1fr)}
+.cms-cv-panel .cms-primary{background:#245c40;color:#fff;border-color:#245c40;font-weight:650;min-height:44px}
+.cms-cv-panel .cms-primary:hover:not(:disabled){background:#16432c}
