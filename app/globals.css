@@ -663,6 +663,46 @@ p {
 .resume-page {
   max-width: 850px;
 }
+.resume-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(18px, 4vw, 44px);
+}
+.resume-hero > div { min-width: 0; }
+.resume-portrait {
+  width: clamp(86px, 17vw, 152px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid #d4d9c9;
+  flex: 0 0 auto;
+}
+.resume-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+.resume-download-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.resume-page .resume-download-note,
+.resume-page .resume-date {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+@media (max-width: 480px) {
+  .resume-hero { gap: 14px; }
+  .resume-hero h1 { font-size: clamp(30px, 8vw, 42px); }
+  .resume-hero .resume-contact { gap: 9px; overflow-wrap: anywhere; }
+  .resume-downloads { align-items: flex-start; flex-direction: column; }
+}
 .resume-page section {
   padding-top: 30px;
   margin-top: 25px;

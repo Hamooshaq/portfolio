@@ -1,54 +1,56 @@
 # Mohammad
 
-**Full-Stack Software Developer & AI Engineer**
+**Full-Stack Developer & AI Engineer**
+
+Jakarta, Indonesia
 
 Email: mohishaaqq@gmail.com
+
+Portfolio: https://mohammad-dev-portfolio.netlify.app/
+
 GitHub: https://github.com/Hamooshaq
+
 LinkedIn: https://www.linkedin.com/in/mohammad-mohammad-96b035201/
 
-## Profile
+## Professional Summary
 
-Final-year Computer Science student at BINUS University specializing in Artificial Intelligence. I build responsive interfaces, backend services, database-driven applications, and practical AI integrations. Open to freelance, remote contract, agency subcontract, and full-time software development opportunities.
+Final-year Computer Science student at BINUS University specializing in Artificial Intelligence. I build business websites, internal tools, booking systems, responsive interfaces, database-driven workflows, and practical AI applications.
+
+## Technical Skills
+
+- Web: Next.js, React, TypeScript, Tailwind CSS, REST APIs
+- Backend: Python, FastAPI, PostgreSQL, MySQL, Prisma, SQLite
+- AI: RAG, BGE-M3, FAISS, Qwen, PyTorch, computer vision
+
+## Work Experience
+
+**WESSKY.co — Co-Founder & CTO** (Mar 2026 – Present)
+
+- Built and deployed a Next.js brand website with TypeScript, Prisma, Neon PostgreSQL, and NextAuth; implemented an editorial CMS with authenticated administration and media management.
+- Co-lead product planning, digital experience, and brand operations; translate requirements into web features and maintain the publishing workflow.
+
+**Kopi Rute — Founder & CTO** (Jun 2023 – Feb 2026)
+
+- Developed Python/Tkinter cashier and inventory tooling backed by MySQL, covering sales, stock updates, receipts, and reporting. Historical coffee-business project.
 
 ## Selected Projects
 
-### Smart Study Assistant — full-stack AI application
+**WORKBASE & RESERVA — Business software demonstrations** (2026)
 
-Python / FastAPI application with user sessions, SQLite persistence, PDF and PowerPoint ingestion, FAISS retrieval, local Ollama integration, cited answers, flashcards, quizzes, and learning history. The public Gradio demonstration is separate from the full local application and thesis experiments.
+- Built an agency workflow and booking application using Next.js, TypeScript, and PostgreSQL with session-scoped data, role checks, and transactional booking validation.
 
-### Kopi Rute — historical business project
+**Smart Study Assistant — RAG application** (Apr 2026 – May 2026)
 
-Python / Tkinter cashier software with MySQL product and transaction records, stock updates, receipts, sales charts, and Excel exports. Separate website prototypes support the brand presentation. Kopi Rute is not represented as a currently operating business.
+- Integrated BGE-M3, FAISS, and Qwen with FastAPI/SQLite to support document-grounded Q&A, learning tools, and source references.
 
-### Archlink — demonstration project
+**Undergraduate thesis — Retrieval strategies for educational RAG** (Jul 2026 – Present)
 
-React / TypeScript customer and architect workspaces with project briefs, proposals, milestones, messaging, and document workflows. The standalone source includes Drizzle / D1 and R2 routes. The portfolio demonstration uses sample data in memory and does not process payments.
-
-### Demand & Inventory Planner — capstone prototype
-
-Python forecasting and inventory planning workflow connecting demand predictions to ingredient needs, stock coverage, and reorder calculations. Streamlit dashboard and browser scenario demonstration; example outputs are not current operational inventory.
-
-## Business & Technical Experience
-
-### WESSKY — co-founder / web and technical development
-
-Streetwear brand website and editorial archive using Next.js, Prisma, authenticated content management, and campaign galleries. Reliability improvements include authentic public image fallback and safe read-only previews.
-
-### Kopi Rute — founder / historical project
-
-Coffee-business operations and development of cashier, stock, reporting, and web workflows.
-
-## Skills
-
-- Web: React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS
-- Backend and data: Python, FastAPI, REST APIs, SQL, SQLite, MySQL, Prisma, Pandas
-- AI: RAG, FAISS, BGE-M3, Ollama, PyTorch, computer vision, model evaluation
-- Delivery: Git, technical documentation, responsive interfaces, deployment workflows
+- Comparing retrieval approaches for PDF/PowerPoint learning materials through controlled experiments.
 
 ## Education
 
-BINUS University — Computer Science, Artificial Intelligence specialization. Final-year student.
+BINUS University — Bachelor of Computer Science, Artificial Intelligence specialization. Sep 2022 – Expected 2027. Final-year student.
 
-## Additional Research
+## Languages
 
-Crowd counting, deepfake video detection, demand forecasting, and comparative RAG retrieval research. Experimental results are maintained in the research repositories; no performance or business-impact metrics are claimed here.
+Indonesian (native); English (B2 – upper-intermediate).
