@@ -70,6 +70,7 @@ const lists: [keyof ProjectContent, string][] = [
   ["decisions", "Engineering decisions and challenges"],
 ];
 export function Dashboard({ authenticated }: { authenticated: boolean }) {
+  const [section, setSection] = useState("projects");
   const [signedIn, setSignedIn] = useState(authenticated);
   const [loading, setLoading] = useState(authenticated);
   const [rows, setRows] = useState<ManagedProject[]>([]);
@@ -244,8 +245,8 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
     <main className="cms">
       <header className="cms-top">
         <div>
-          <p className="cms-kicker">MOHAMMAD / CONTENT STUDIO</p>
-          <h1>Your work, well presented.</h1>
+          <p className="cms-kicker">Mohammad / CMS</p>
+          <h1>Portfolio management</h1>
         </div>
         <nav>
           <a href="/" target="_blank" rel="noreferrer">
@@ -306,10 +307,14 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
           {error}
         </p>
       )}
-      <BackupTools projects={rows} onComplete={refresh} />
-      <SiteSettingsEditor />
-      <MediaLibrary /><CvUpload/>
-      <div className="cms-columns">
+      <nav className="cms-sections" aria-label="CMS sections">
+        {([["projects","Projects"],["profile","Profile & website"],["resumes","Resumes"],["media","Media"],["backups","Backups"]] as const).map(([key,label])=><button key={key} type="button" aria-pressed={section===key} onClick={()=>setSection(key)}>{label}</button>)}
+      </nav>
+      <div hidden={section!=="backups"}><BackupTools projects={rows} onComplete={refresh} /></div>
+      <div hidden={section!=="profile"}><SiteSettingsEditor /></div>
+      <div hidden={section!=="media"}><MediaLibrary /></div>
+      <div hidden={section!=="resumes"}><CvUpload /></div>
+      <div hidden={section!=="projects"}><div className="cms-columns">
         <aside>
           <div className="cms-list-head">
             <h2>Projects</h2>
@@ -838,7 +843,7 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
             </form>
           )}
         </section>
-      </div>
+      </div></div>
     </main>
   );
 }

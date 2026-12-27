@@ -162,7 +162,7 @@ export function BackupTools({
     }
   }
   return (
-    <details className="cms-backup">
+    <details className="cms-backup" open>
       <summary>Backup & restore</summary>
       <p>
         Export content and images to a private JSON file. Restore creates draft

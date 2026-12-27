@@ -19,6 +19,11 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const uuid = z.string().uuid();
+const cvVariant = z.enum(["portfolio", "full-stack", "ai-engineer"]);
+const variantFor = (path: string[]) => {
+  if (path.length > 2) throw new CmsError(404, "CV not found.");
+  return cvVariant.parse(path[1] ?? "portfolio");
+};
 const json = (data: unknown, status = 200) =>
   Response.json(data, {
     status,
@@ -62,7 +67,7 @@ async function handler(
       const id = uuid.parse(path[1]);
       const url = `/api/cms/media/${id}`;
       const publicRef = await db.query(
-        `SELECT id FROM portfolio.projects WHERE visibility='published' AND (content->>'image'=$1 OR EXISTS (SELECT 1 FROM jsonb_array_elements(content->'gallery') g WHERE g->>'url'=$1)) LIMIT 1`,
+        `SELECT 1 FROM portfolio.projects WHERE visibility='published' AND (content->>'image'=$1 OR EXISTS (SELECT 1 FROM jsonb_array_elements(content->'gallery') g WHERE g->>'url'=$1)) UNION ALL SELECT 1 FROM portfolio.settings WHERE content->>'portraitUrl'=$1 LIMIT 1`,
         [url],
       );
       if (!publicRef.rows.length) await requireAdmin(db, token);
@@ -80,9 +85,10 @@ async function handler(
       });
     }
     if (path[0] === "cv" && request.method === "GET") {
-      const result = await db.query("SELECT body FROM portfolio.documents WHERE active=true");
+      const variant = variantFor(path);
+      const result = await db.query("SELECT body FROM portfolio.documents WHERE active=true AND variant=$1",[variant]);
       if(!result.rows.length) throw new CmsError(404, "No approved CV has been uploaded.");
-      return new Response(new Uint8Array(result.rows[0].body as Buffer),{headers:{"Content-Type":"application/pdf","Content-Disposition":"attachment; filename=\"mohammad-cv.pdf\"","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Security-Policy":"sandbox"}});
+      return new Response(new Uint8Array(result.rows[0].body as Buffer),{headers:{"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="mohammad-${variant}.pdf"`,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Security-Policy":"sandbox"}});
     }
     await requireAdmin(db, token);
     if (request.method !== "GET") await throttle(db, "admin-writes", 200);
@@ -95,12 +101,17 @@ async function handler(
       jar.delete(cookieName);
       return json({ ok: true });
     }
+    if (path[0] === "cv-status" && request.method === "GET") {
+      const result = await db.query("SELECT variant,created_at,octet_length(body) AS bytes FROM portfolio.documents WHERE active=true ORDER BY variant");
+      return json(result.rows);
+    }
     if(path[0] === "cv" && request.method === "POST") {
+      const variant = variantFor(path);
       if(request.headers.get("x-cv-approved")!=="true") throw new CmsError(400,"Review and approve this PDF before publishing.");
       if(request.headers.get("content-type")!=="application/pdf") throw new CmsError(400,"Use a PDF document.");
       const body=await boundedBody(request,2000000);
       if(!body.subarray(0,5).equals(Buffer.from("%PDF-")) || !body.subarray(-1024).includes(Buffer.from("%%EOF")))throw new CmsError(400,"This is not a valid PDF document.");
-      await db.query("WITH previous AS (UPDATE portfolio.documents SET active=false WHERE active=true RETURNING id) INSERT INTO portfolio.documents(id,body,active) SELECT $1,$2,true FROM (SELECT count(*) FROM previous) old",[randomUUID(),body]);
+      await db.query("WITH previous AS (UPDATE portfolio.documents SET active=false WHERE active=true AND variant=$3 RETURNING id) INSERT INTO portfolio.documents(id,body,active,variant) SELECT $1,$2,true,$3 FROM (SELECT count(*) FROM previous) old",[randomUUID(),body,variant]);
       return json({ok:true},201);
     }
     if (path[0] === "settings") {
@@ -129,13 +140,13 @@ async function handler(
     if (path[0] === "media" && path[1] && request.method === "DELETE") {
       const id = uuid.parse(path[1]);
       const result = await db.query(
-        `DELETE FROM portfolio.media WHERE id=$1 AND NOT EXISTS (SELECT 1 FROM portfolio.projects WHERE content->>'image'=$2 OR EXISTS(SELECT 1 FROM jsonb_array_elements(content->'gallery') g WHERE g->>'url'=$2)) RETURNING id`,
+        `DELETE FROM portfolio.media WHERE id=$1 AND NOT EXISTS (SELECT 1 FROM portfolio.projects WHERE content->>'image'=$2 OR EXISTS(SELECT 1 FROM jsonb_array_elements(content->'gallery') g WHERE g->>'url'=$2)) AND NOT EXISTS (SELECT 1 FROM portfolio.settings WHERE content->>'portraitUrl'=$2) RETURNING id`,
         [id, `/api/cms/media/${id}`],
       );
       if (!result.rows.length)
         throw new CmsError(
           409,
-          "Image is still attached to a project, or was already removed. Detach it and save first.",
+          "Image is still attached to a project or profile, or was already removed. Detach it and save first.",
         );
       return json({ ok: true });
     }

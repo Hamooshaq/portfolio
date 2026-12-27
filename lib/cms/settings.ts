@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { siteConfig } from "@/config/site";
+import { resumeDefaults } from "@/config/resume";
 import { serviceCopy } from "@/config/services";
 import type { Database } from "./database";
 import { CmsError } from "./model";
@@ -15,8 +16,25 @@ const secureUrl = z
   .url()
   .max(500)
   .refine((value) => new URL(value).protocol === "https:", "Use HTTPS");
+const resumeEntry = z.object({
+  title: z.string().trim().min(2).max(180),
+  period: z.string().trim().min(2).max(80),
+  description: z.string().trim().min(2).max(1200),
+}).strict();
+const resumeCopy = z.object({
+  role: z.string().trim().min(2).max(140),
+  location: z.string().trim().min(2).max(160),
+  summary: z.string().trim().min(2).max(1200),
+  experience: z.array(resumeEntry).max(12),
+  education: z.array(resumeEntry).max(8),
+  skills: z.array(z.object({title:z.string().min(2).max(80),description:z.string().min(2).max(600)}).strict()).max(12),
+  credentials: z.string().trim().max(1800),
+  languages: z.string().trim().max(400),
+}).strict();
 export const settingsSchema = z
   .object({
+    resume: z.object({en:resumeCopy,id:resumeCopy}).strict().default(resumeDefaults),
+    portraitUrl: z.string().regex(/^\/portfolio-artifacts\/profile\.webp$|^\/api\/cms\/media\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i).default("/portfolio-artifacts/profile.webp"),
     email: z.string().email().max(250),
     githubUrl: secureUrl,
     linkedinUrl: secureUrl,
@@ -43,18 +61,20 @@ export const settingsSchema = z
   .strict();
 export type SiteSettings = z.infer<typeof settingsSchema>;
 export const defaultSettings: SiteSettings = {
+  resume: resumeDefaults,
+  portraitUrl: "/portfolio-artifacts/profile.webp",
   email: siteConfig.email,
   githubUrl: siteConfig.githubUrl,
   linkedinUrl: siteConfig.linkedinUrl,
   en: {
-    headline: "Websites and software for the work you do.",
+    headline: "I build the systems behind the interface.",
     description:
       "Business websites, booking systems, internal dashboards and AI tools. I connect the screens people use with the data and workflows your business needs.",
     profile:
       "I build web interfaces, backend services and database-driven applications, with AI integration where it helps the product.",
   },
   id: {
-    headline: "Website dan aplikasi untuk bisnis Anda.",
+    headline: "Saya membangun sistem di balik antarmuka.",
     description:
       "Website bisnis, sistem booking, dashboard internal, dan fitur AI. Saya menghubungkan antarmuka pengguna dengan data dan alur kerja yang dibutuhkan bisnis Anda.",
     profile:
@@ -82,6 +102,10 @@ export async function saveSettings(
   version: number,
 ) {
   const content = settingsSchema.parse(input);
+  if (content.portraitUrl.startsWith("/api/")) {
+    const media = await db.query("SELECT id FROM portfolio.media WHERE id=$1", [content.portraitUrl.split("/").pop()]);
+    if (!media.rows.length) throw new CmsError(400, "The selected portrait does not exist.");
+  }
   const r =
     version === 0
       ? await db.query(

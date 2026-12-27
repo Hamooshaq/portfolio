@@ -24,24 +24,24 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-[#f7f6f2]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+    <header className="site-header">
+      <div className="site-header-inner">
         <Link
           href={href("/")}
           onClick={() => setIsMenuOpen(false)}
-          className="font-semibold tracking-[-0.02em] text-slate-950"
+          className="site-brand"
         >
           {siteConfig.name}
         </Link>
         <nav
           aria-label={t("Main navigation","Navigasi utama")}
-          className="hidden items-center gap-1 md:flex"
+          className="site-nav"
         >
           {navigation.map((item,i) => (
             <Link
               key={item.href}
               href={href(item.href)}
-              className="rounded-full px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
+              className="site-nav-link"
             >
               {navLabels[i]}
             </Link>
@@ -56,7 +56,7 @@ export function SiteHeader() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsMenuOpen((current) => !current)}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm md:hidden"
+          className="site-menu"
         >
           {isMenuOpen ? (
             <X aria-hidden className="h-5 w-5" />
@@ -69,14 +69,14 @@ export function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label={t("Mobile navigation","Navigasi seluler")}
-          className="mx-auto grid max-h-[calc(100svh-4rem)] max-w-7xl gap-1 overflow-y-auto border-t border-slate-200 px-3 py-3 md:hidden"
+          className="mobile-navigation"
         >
           {navigation.map((item,i) => (
             <Link
               key={item.href}
               href={href(item.href)}
               onClick={() => setIsMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-medium text-slate-700 active:bg-slate-100"
+              className="site-nav-link"
             >
               {navLabels[i]}
             </Link>

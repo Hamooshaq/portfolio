@@ -56,8 +56,9 @@ export function ProjectGrid({
       <p className="sr-only" aria-live="polite">
         {visible.length} {t("projects shown", "proyek ditampilkan")}
       </p>
-      <div className="project-grid">
-        {visible.map((p, i) => (
+      {visible.length === 0 && <p role="status">{t("No projects in this category yet.", "Belum ada proyek di kategori ini.")}</p>}
+      <div className={`project-grid ${featuredOnly ? "project-grid--featured" : "project-grid--archive"}`}>
+        {visible.map((p) => (
           <article key={p.slug} className="project-card">
             <Link
               href={href(`/work/${p.slug}`)}
@@ -82,13 +83,6 @@ export function ProjectGrid({
                   <small>{p.label}</small>
                 </span>
               )}
-              <span className="project-index">
-                {String(i + 1).padStart(2, "0")} /{" "}
-                {t("CASE STUDY", "STUDI KASUS")}
-              </span>
-              <span className="project-arrow" aria-hidden="true">
-                ↗
-              </span>
             </Link>
             <div className="project-copy">
               <p className="eyebrow">{p.label}</p>

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import type { SiteSettings } from "@/lib/cms/settings";
 export function SiteSettingsEditor() {
   const [settings, setSettings] = useState<SiteSettings | null>(null),
@@ -46,8 +47,8 @@ export function SiteSettingsEditor() {
     }
   }
   return (
-    <details className="cms-backup">
-      <summary>Profile & website settings</summary>
+    <section className="cms-backup">
+      <h2>Profile & website settings</h2>
       {settings && (
         <form
           onSubmit={(e) => {
@@ -55,6 +56,16 @@ export function SiteSettingsEditor() {
             void save();
           }}
         >
+          <fieldset disabled={busy}>
+            <legend>Profile portrait</legend>
+            <Image src={settings.portraitUrl} alt="Current profile portrait" width={120} height={150} unoptimized style={{objectFit:"cover"}}/>
+            <label>Upload a new portrait<input type="file" accept="image/*" onChange={async e=>{
+              const file=e.target.files?.[0];e.target.value="";if(!file)return;setBusy(true);setMessage("");
+              try{const r=await fetch("/api/cms/media",{method:"POST",headers:{"Content-Type":file.type,"X-Image-Alt":"Mohammad professional portrait"},body:file});const data=await r.json();if(!r.ok)throw new Error(data.error);setSettings({...settings,portraitUrl:data.url});setMessage("Portrait uploaded privately. Save settings to publish it.");}
+              catch(error){setMessage(error instanceof Error?error.message:"Upload failed.");}finally{setBusy(false);}
+            }}/></label>
+            <button type="button" onClick={()=>setSettings({...settings,portraitUrl:"/portfolio-artifacts/profile.webp"})}>Use bundled portrait</button>
+          </fieldset>
           <fieldset disabled={busy}>
             <legend>Contact & social links</legend>
             {(["email", "githubUrl", "linkedinUrl"] as const).map((key) => (
@@ -93,6 +104,19 @@ export function SiteSettingsEditor() {
                   />
                 </label>
               ))}
+              <details className="cms-resume-editor">
+                <summary>Web resume content</summary>
+                {(["role","location","summary","credentials","languages"] as const).map(key=><label key={key}>{key}<textarea value={settings.resume[locale][key]} onChange={e=>setSettings({...settings,resume:{...settings.resume,[locale]:{...settings.resume[locale],[key]:e.target.value}}})}/></label>)}
+                {(["experience","education","skills"] as const).map(group=><fieldset key={group}><legend>{group}</legend>
+                  {settings.resume[locale][group].map((entry,index)=><div className="cms-resume-entry" key={index}>
+                    {Object.entries(entry).map(([key,value])=><label key={key}>{key}<textarea value={value} onChange={e=>{
+                      const next=structuredClone(settings);Object.assign(next.resume[locale][group][index],{[key]:e.target.value});setSettings(next);
+                    }}/></label>)}
+                    <button type="button" onClick={()=>{const next=structuredClone(settings);next.resume[locale][group].splice(index,1);setSettings(next);}}>Remove entry</button>
+                  </div>)}
+                  <button type="button" onClick={()=>{const next=structuredClone(settings);if(group==="skills")next.resume[locale].skills.push({title:"New skill",description:"Describe your skill"});else next.resume[locale][group].push({title:"New entry",period:"Date",description:"Describe this experience"});setSettings(next);}}>Add {group==="skills"?"skill":"entry"}</button>
+                </fieldset>)}
+              </details>
               {settings.services.map((service, index) => (
                 <div key={index}>
                   <label>
@@ -141,12 +165,11 @@ export function SiteSettingsEditor() {
             {busy ? "Saving…" : "Save website settings"}
           </button>
           <p>
-            CV PDF replacement remains pending the owner’s approval of the
-            original document.
+            Resume PDFs are managed separately in the Resume library.
           </p>
         </form>
       )}
       <p role="status">{message}</p>
-    </details>
+    </section>
   );
 }

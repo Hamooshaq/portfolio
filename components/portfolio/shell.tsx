@@ -1,7 +1,6 @@
 "use client";
 import { useLocale } from "@/lib/i18n/context";
 import Link from "next/link";
-import { PortfolioMotion } from "./motion";
 import { SiteHeader } from "@/components/layout/site-header";
 import { useSiteSettings } from "./settings-context";
 export function PortfolioShell({ children }: { children: React.ReactNode }) {
@@ -13,8 +12,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
         {t("Skip to content", "Langsung ke konten")}
       </a>
       <SiteHeader />
-      <PortfolioMotion />
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="portfolio-main">{children}</main>
       <footer className="portfolio-footer">
         <Link href={href("/")}>
           Mohammad
@@ -47,7 +45,7 @@ export function ContactSection() {
         <h2>
           {t("What do you need", "Apa yang ingin")}
           <br />
-          <em>{t("to build?", "Anda bangun?")}</em>
+          {t("to build?", "Anda bangun?")}
         </h2>
         <div className="contact-bottom">
           <p>

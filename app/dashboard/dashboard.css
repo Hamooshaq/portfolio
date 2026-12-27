@@ -293,3 +293,20 @@
 .cms details{border:1px solid var(--line);padding:16px;margin:18px 0;background:#fff}.cms summary{cursor:pointer;font-weight:600;min-height:32px}.cms small{display:block;white-space:pre-line;max-height:100px;overflow:auto}.cms-translation label{border-bottom:1px solid var(--line);padding-bottom:12px}
 
 .cms-backup{padding:1.2rem;border:1px solid #d8dad5;margin:1rem 0}.cms-backup summary{cursor:pointer;font-weight:600}.cms-media-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid #ddd}.cms-media-row a{flex:1}.cms-backup fieldset{margin-top:1rem}.cms-stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+
+/* Clear management navigation, neutral work surfaces. */
+.cms-sections{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #cbd3c9;margin:24px 0 20px;padding-bottom:12px}
+.cms-sections button{min-height:44px;background:#f6f5ef;color:#263a2d;border:1px solid #ced6cb;border-radius:3px;padding:10px 16px}
+.cms-sections button[aria-pressed=true]{background:#245c40;color:white;border-color:#245c40}
+.cms [hidden]{display:none!important}
+.cms-cv-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.cms-cv-slots article{background:#f6f5ef;border:1px solid #d2d7cd;padding:18px;border-radius:3px}
+.cms-cv-slots h3{font-size:17px;margin:0 0 8px}.cms-cv-slots p{font-size:13px}.cms-cv-slots a{text-decoration:underline;font-weight:600}
+.cms-backup>h2{font-size:23px;margin-bottom:12px;font-weight:650}
+@media(max-width:720px){.cms-cv-slots{grid-template-columns:1fr}.cms-sections button{flex:1 1 auto}}
+.cms-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cms-resume-editor{border:1px solid var(--line);padding:14px;margin:16px 0}
+.cms-resume-editor summary{cursor:pointer;font-weight:700}
+.cms-resume-entry{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.cms input[type=checkbox]{display:inline-block;width:auto;margin-right:8px}
+@media(max-width:720px){.cms-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

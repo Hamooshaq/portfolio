@@ -250,3 +250,33 @@ test("bilingual settings use optimistic concurrency and reject unsafe URLs", asy
     await db.close();
   }
 });
+
+test("resume variants are independent and preserve previous versions within the shared storage budget", async () => {
+  const db=await setup();
+  try {
+    const variants=["portfolio","full-stack","ai-engineer"];
+    const ids=["00000000-0000-4000-8000-000000000001","00000000-0000-4000-8000-000000000002","00000000-0000-4000-8000-000000000003","00000000-0000-4000-8000-000000000004"];
+    for (let i=0;i<3;i++) await db.query("INSERT INTO portfolio.documents(id,body,variant) VALUES($1,$2,$3)",[ids[i],new Uint8Array([1,2,3]),variants[i]]);
+    await assert.rejects(()=>db.query("INSERT INTO portfolio.documents(id,body,variant) VALUES($1,$2,'portfolio')",[ids[3],new Uint8Array([1])]),/unique|duplicate/i);
+    await db.query("WITH previous AS (UPDATE portfolio.documents SET active=false WHERE active=true AND variant=$3 RETURNING id) INSERT INTO portfolio.documents(id,body,active,variant) SELECT $1,$2,true,$3 FROM (SELECT count(*) FROM previous) old",[ids[3],new Uint8Array([1,2]),"portfolio"]);
+    assert.equal((await db.query("SELECT variant FROM portfolio.documents WHERE active")).rows.length,3);
+    assert.equal((await db.query("SELECT id FROM portfolio.documents WHERE NOT active")).rows.length,1);
+    assert.equal(Number((await db.query<{bytes:number}>("SELECT bytes FROM portfolio.media_budget")).rows[0].bytes),11);
+  }finally{await db.close();}
+});
+
+test("profile and bilingual resume defaults migrate legacy settings and reject nonexistent portraits", async()=>{
+  const {defaultSettings,settingsSchema,saveSettings}=await import("../lib/cms/settings");
+  const {portraitUrl: _portrait,resume: _resume,...legacy}=defaultSettings;
+  assert.ok(_portrait && _resume);
+  const parsed=settingsSchema.parse(legacy);
+  assert.equal(parsed.portraitUrl,defaultSettings.portraitUrl);
+  assert.equal(parsed.resume.en.experience.length,2);
+  assert.throws(()=>settingsSchema.parse({...parsed,portraitUrl:"https://example.com/photo.jpg"}));
+  const db=await setup();
+  try{
+    await assert.rejects(()=>saveSettings(db as unknown as Database,{...parsed,portraitUrl:"/api/cms/media/00000000-0000-4000-8000-000000000001"},0),/does not exist/);
+    const saved=await saveSettings(db as unknown as Database,{...parsed,resume:{...parsed.resume,en:{...parsed.resume.en,role:"Full-Stack Engineer"}}},0);
+    assert.equal(saved.content.resume.en.role,"Full-Stack Engineer");
+  }finally{await db.close();}
+});

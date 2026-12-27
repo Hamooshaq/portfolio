@@ -33,7 +33,7 @@ export function MediaLibrary() {
   async function remove(id: string) {
     if (
       !confirm(
-        "Delete this stored image? Only images detached from every saved project can be deleted.",
+        "Delete this stored image? Only images detached from every saved project and the profile can be deleted.",
       )
     )
       return;
@@ -55,7 +55,7 @@ export function MediaLibrary() {
     }
   }
   return (
-    <details className="cms-backup">
+    <details className="cms-backup" open>
       <summary>
         Media library ·{" "}
         {data ? `${(data.used / 1000000).toFixed(2)} / 50 MB` : "storage usage"}
@@ -68,7 +68,7 @@ export function MediaLibrary() {
         Refresh storage
       </button>
       <p>
-        Detach images from covers and galleries, then save the project before
+        Detach images from the profile, covers, and galleries, then save before
         deleting stored files.
       </p>
       {data?.media.map((m) => (

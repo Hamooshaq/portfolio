@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { PortfolioShell, ContactSection } from "@/components/portfolio/shell";
 import { ProjectGrid } from "@/components/portfolio/project-grid";
 import type { PortfolioProject } from "@/config/portfolio";
@@ -11,53 +12,28 @@ export function PortfolioHome({ projects }: { projects: PortfolioProject[] }) {
   return (
     <PortfolioShell>
       <section className="portfolio-hero content-width" id="hero">
-        <div className="hero-topline">
-          <p className="eyebrow">
-            MOHAMMAD / FULL-STACK DEVELOPER · AI ENGINEERING
-          </p>
-          <a href="#contact" className="availability">
-            <span />
-            {t("Projects & partnerships", "Proyek & kemitraan")}
-          </a>
-        </div>
-        <h1 className="hero-entrance">{settings[locale].headline}</h1>
-        <div className="hero-bottom">
-          <div>
-            <p className="hero-role">
-              {t(
-                "I’m Mohammad. I build the interface",
-                "Saya Mohammad. Saya membangun antarmuka",
-              )}
-              <br />
-              {t("and the systems behind it.", "dan sistem di baliknya.")}
-            </p>
+        <div className="personal-hero">
+          <div className="personal-hero-copy">
+            <p className="personal-name">Mohammad <span> / Jakarta, Indonesia</span></p>
+            <h1 className="hero-entrance">{settings[locale].headline}</h1>
+            <p className="personal-role">Full-stack developer &amp; AI engineer</p>
+            <p className="hero-description">{settings[locale].description}</p>
             <div className="hero-actions">
-              <a className="primary-action" href="#contact">
-                {t("Discuss your project", "Diskusikan proyek Anda")} ↗
-              </a>
-              <a className="text-action" href="#selected-work">
-                {t("View my work", "Lihat proyek saya")} ↓
-              </a>
+              <a className="primary-action" href="#selected-work">{t("Explore my work", "Lihat proyek saya")} ↓</a>
+              <Link className="text-action" href={href("/resume")}>{t("Resume & background", "CV & pengalaman")} ↗</Link>
             </div>
           </div>
-          <p className="hero-description">{settings[locale].description}</p>
-        </div>
-        <div className="hero-strip">
-          <span>{t("CUSTOM WEBSITES", "WEBSITE CUSTOM")}</span>
-          <span>{t("BUSINESS APPLICATIONS", "APLIKASI BISNIS")}</span>
-          <span>{t("AI INTEGRATION", "INTEGRASI AI")}</span>
-          <span>{t("REMOTE COLLABORATION", "KOLABORASI REMOTE")}</span>
+          <figure className="personal-portrait">
+            <Image src={settings.portraitUrl} alt={t("Mohammad's professional portrait", "Foto profesional Mohammad")} width={1122} height={1402} priority unoptimized />
+            <figcaption><span>Mohammad</span><a href="#contact">{t("Get in touch", "Hubungi saya")} ↗</a></figcaption>
+          </figure>
         </div>
       </section>
       <section className="work-section content-width" id="selected-work">
         <div className="section-intro">
-          <p className="eyebrow">01 / {t("SELECTED WORK", "PROYEK PILIHAN")}</p>
+          <p className="eyebrow">{t("Selected work", "Proyek pilihan")}</p>
           <div>
-            <h2>
-              {t("See what", "Lihat yang")}
-              <br />
-              <em>{t("I’ve built.", "sudah saya bangun.")}</em>
-            </h2>
+            <h2>{t("Software I’ve built.", "Software yang saya bangun.")}</h2>
             <p>
               {t(
                 "A live brand platform, business application demos and applied AI. Each project explains what works, how it was built and where its limits are.",
@@ -74,7 +50,7 @@ export function PortfolioHome({ projects }: { projects: PortfolioProject[] }) {
       <section className="services-section" id="services">
         <div className="content-width">
           <div className="section-intro">
-            <p className="eyebrow">02 / {t("HOW I CAN HELP", "LAYANAN")}</p>
+            <p className="eyebrow">{t("Services", "Layanan")}</p>
             <h2>
               {t("What does your", "Apa yang dibutuhkan")}
               <br />
@@ -84,7 +60,7 @@ export function PortfolioHome({ projects }: { projects: PortfolioProject[] }) {
           <div className="service-grid">
             {settings.services.map((s, i) => (
               <article key={i}>
-                <span className="service-number">0{i + 1}</span>
+
                 <h3>{s[locale][0]}</h3>
                 <p>{s[locale][1]}</p>
               </article>
@@ -98,13 +74,13 @@ export function PortfolioHome({ projects }: { projects: PortfolioProject[] }) {
       <section className="about-section content-width" id="about">
         <div className="section-intro">
           <p className="eyebrow">
-            03 / {t("ABOUT MOHAMMAD", "TENTANG MOHAMMAD")}
+            {t("About me", "Tentang saya")}
           </p>
           <div>
             <h2>
               {t("From the interface", "Dari antarmuka")}
               <br />
-              <em>{t("to the database.", "hingga database.")}</em>
+              {t("to the database.", "hingga database.")}
             </h2>
             <p>{settings[locale].profile}</p>
             <p>
