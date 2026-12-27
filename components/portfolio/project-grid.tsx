@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+import { useLocale } from "@/lib/i18n/context";
+import { localizeProject } from "@/lib/i18n/project";
 import Link from "next/link";
 import { useState } from "react";
 import { type PortfolioProject, type Category } from "@/config/portfolio";
@@ -12,38 +14,58 @@ const filters: { label: string; value: Category | "all" }[] = [
 export function ProjectGrid({
   initial = "all",
   projects: allProjects,
+  featuredOnly = false,
 }: {
   initial?: Category | "all";
+  featuredOnly?: boolean;
   projects: PortfolioProject[];
 }) {
+  const { locale, t, href } = useLocale();
+  const labels = [
+    t("All work", "Semua proyek"),
+    t("Web & full-stack", "Web & full-stack"),
+    t("Business applications", "Aplikasi bisnis"),
+    t("AI engineering", "AI engineering"),
+  ];
   const [active, setActive] = useState(initial);
-  const projects = allProjects.filter(
-    (p) => active === "all" || p.category.includes(active),
-  );
+  const projects = allProjects
+    .map((p) => localizeProject(p, locale))
+    .filter((p) => active === "all" || p.category.includes(active));
+  const visible = featuredOnly
+    ? projects.filter((p) => p.featured).slice(0, 4)
+    : projects;
   return (
     <>
-      <div className="work-filters" aria-label="Filter projects">
-        {filters.map((f) => (
-          <button
-            key={f.value}
-            type="button"
-            aria-pressed={active === f.value}
-            onClick={() => setActive(f.value)}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
+      {!featuredOnly && (
+        <div
+          className="work-filters"
+          aria-label={t("Filter projects", "Filter proyek")}
+        >
+          {filters.map((f, i) => (
+            <button
+              key={f.value}
+              type="button"
+              aria-pressed={active === f.value}
+              onClick={() => setActive(f.value)}
+            >
+              {labels[i]}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="sr-only" aria-live="polite">
-        {projects.length} projects shown
+        {visible.length} {t("projects shown", "proyek ditampilkan")}
       </p>
       <div className="project-grid">
-        {projects.map((p, i) => (
+        {visible.map((p, i) => (
           <article key={p.slug} className="project-card">
             <Link
-              href={`/work/${p.slug}`}
+              href={href(`/work/${p.slug}`)}
               className={`project-visual project-visual-${p.slug}`}
-              aria-label={`Read ${p.title} case study`}
+              aria-label={t(
+                `Read ${p.title} case study`,
+                `Baca studi kasus ${p.title}`,
+              )}
             >
               {p.image ? (
                 <Image
@@ -57,11 +79,12 @@ export function ProjectGrid({
               ) : (
                 <span className="wordmark">
                   {p.title}
-                  <small>EVERY DROP TELLS A DIFFERENT STORY</small>
+                  <small>{p.label}</small>
                 </span>
               )}
               <span className="project-index">
-                {String(i + 1).padStart(2, "0")} / CASE STUDY
+                {String(i + 1).padStart(2, "0")} /{" "}
+                {t("CASE STUDY", "STUDI KASUS")}
               </span>
               <span className="project-arrow" aria-hidden="true">
                 ↗
@@ -70,7 +93,7 @@ export function ProjectGrid({
             <div className="project-copy">
               <p className="eyebrow">{p.label}</p>
               <h3>
-                <Link href={`/work/${p.slug}`}>{p.title}</Link>
+                <Link href={href(`/work/${p.slug}`)}>{p.title}</Link>
               </h3>
               <p>{p.summary}</p>
               <div className="tech-tags">
@@ -80,12 +103,14 @@ export function ProjectGrid({
               </div>
               <p className="project-status">{p.status}</p>
               <div className="project-links">
-                <Link href={`/work/${p.slug}`}>Case study ↗</Link>
+                <Link href={href(`/work/${p.slug}`)}>
+                  {t("Case study", "Studi kasus")} ↗
+                </Link>
                 {p.demo && (
-                  <a href={p.demo}>
+                  <a href={p.demo.startsWith("/") ? href(p.demo) : p.demo}>
                     {p.projectType === "business"
-                      ? "Live website"
-                      : "Live demo"}{" "}
+                      ? t("Live website", "Buka website")
+                      : t("Live demo", "Buka demo")}{" "}
                     ↗
                   </a>
                 )}

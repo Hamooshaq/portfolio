@@ -1,3 +1,4 @@
+import {LocaleProvider} from "@/lib/i18n/context";
 import { cookies } from "next/headers";
 import { redirect, notFound } from "next/navigation";
 import { database } from "@/lib/cms/database";
@@ -11,9 +12,10 @@ export const metadata = {
   title: "Private project preview",
 };
 export default async function Preview({
-  params,
+  params,searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams:Promise<{lang?:string}>;
 }) {
   const db = database();
   try {
@@ -24,13 +26,14 @@ export default async function Preview({
   const { id } = await params;
   const p = (await new ProjectRepository(db).list()).find((p) => p.id === id);
   if (!p) notFound();
+  const locale=(await searchParams).lang==="id"?"id":"en";
   return (
-    <PortfolioShell>
+    <LocaleProvider locale={locale}><div lang={locale}><PortfolioShell>
       <p className="content-width" role="status">
         Private preview · {p.content.visibility} ·{" "}
         <a href="/dashboard">Return to dashboard</a>
       </p>
       <CaseContent project={p.content} />
-    </PortfolioShell>
+    </PortfolioShell></div></LocaleProvider>
   );
 }

@@ -1,27 +1,6 @@
-import { publishedProjects } from "@/lib/cms/public";
-export const dynamic = "force-dynamic";
-import { PortfolioShell, ContactSection } from "@/components/portfolio/shell";
-import { ProjectGrid } from "@/components/portfolio/project-grid";
-export const metadata = {
-  title: "Web & full-stack development — Mohammad",
-  description:
-    "Interfaces, backend services, and database-driven applications.",
-};
-export default async function Page() {
-  return (
-    <PortfolioShell>
-      <section className="category-page content-width">
-        <p className="eyebrow">SELECTED CAPABILITIES</p>
-        <h1>Web & full-stack development</h1>
-        <p className="case-lead">
-          Interfaces, backend services, and database-driven applications.
-        </p>
-        <ProjectGrid
-          projects={await publishedProjects()}
-          initial="full-stack"
-        />
-      </section>
-      <ContactSection />
-    </PortfolioShell>
-  );
-}
+import {CategoryPage} from '@/components/portfolio/category-page';
+import {publishedProjects} from '@/lib/cms/public';
+import {pageMetadata} from '@/lib/i18n/server';
+export const dynamic='force-dynamic';
+export function generateMetadata(){return pageMetadata('/full-stack',{title:"Full-Stack Developer & Next.js Projects — Mohammad",description:"Websites, APIs and database-backed software projects."},{title:"Pengembangan Web & Full-Stack — Mohammad",description:"Proyek website, API, dan aplikasi berbasis database."});}
+export default async function Page(){return <CategoryPage category="full-stack" projects={await publishedProjects()}/>;}

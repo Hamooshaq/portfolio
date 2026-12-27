@@ -1,16 +1,5 @@
-import type { MetadataRoute } from "next";
-import { publishedProjects } from "@/lib/cms/public";
-export const dynamic = "force-dynamic";
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  return [
-    "",
-    "/full-stack",
-    "/ai",
-    "/business",
-    "/services",
-    "/resume",
-    ...(await publishedProjects()).map((p) => `/work/${p.slug}`),
-  ].map((path) => ({
-    url: `https://portfolio-umber-chi-69.vercel.app${path}`,
-  }));
-}
+import type {MetadataRoute} from 'next';
+import {publishedProjects} from '@/lib/cms/public';
+import {primaryOrigin,localePath} from '@/lib/i18n/shared';
+export const dynamic='force-dynamic';
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const paths=['/work','/','/full-stack','/business','/ai','/services','/resume',...(await publishedProjects()).map(p=>`/work/${p.slug}`)];return paths.flatMap(path=>(['en','id'] as const).map(locale=>({url:primaryOrigin+localePath(path,locale),alternates:{languages:{en:primaryOrigin+path,id:primaryOrigin+localePath(path,'id')}}})));}

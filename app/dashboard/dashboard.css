@@ -290,3 +290,6 @@
     padding-top: 12vh;
   }
 }
+.cms details{border:1px solid var(--line);padding:16px;margin:18px 0;background:#fff}.cms summary{cursor:pointer;font-weight:600;min-height:32px}.cms small{display:block;white-space:pre-line;max-height:100px;overflow:auto}.cms-translation label{border-bottom:1px solid var(--line);padding-bottom:12px}
+
+.cms-backup{padding:1.2rem;border:1px solid #d8dad5;margin:1rem 0}.cms-backup summary{cursor:pointer;font-weight:600}.cms-media-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid #ddd}.cms-media-row a{flex:1}.cms-backup fieldset{margin-top:1rem}.cms-stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}

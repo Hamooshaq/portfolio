@@ -1,3 +1,4 @@
+import { missingTranslations } from "./model";
 import { randomUUID } from "node:crypto";
 import type { Database } from "./database";
 import { CmsError, projectSchema, type ManagedProject } from "./model";
@@ -15,15 +16,20 @@ export class ProjectRepository {
     const content = projectSchema.parse(input);
     if (
       content.visibility === "published" &&
-      (!content.image ||
-        !content.imageAlt ||
-        !content.problem ||
-        !content.solution ||
-        !content.role)
+      missingTranslations(content).length
     )
       throw new CmsError(
         400,
-        "Publishing needs a cover, alt text, role, problem and solution.",
+        "Complete Indonesian content before publishing: " +
+          missingTranslations(content).join(", "),
+      );
+    if (
+      content.visibility === "published" &&
+      (!content.image || !content.imageAlt || !content.role)
+    )
+      throw new CmsError(
+        400,
+        "Publishing needs a cover, alt text and your role.",
       );
     try {
       const r = id
@@ -52,8 +58,8 @@ export class ProjectRepository {
   }
   async remove(id: string, version: number) {
     const r = await this.db.query(
-      "DELETE FROM portfolio.projects WHERE id=$1 AND version=$2 RETURNING id",
-      [id, version],
+      "WITH removed AS (DELETE FROM portfolio.projects WHERE id=$1 AND version=$2 RETURNING id,content) INSERT INTO portfolio.project_backups(id,project_id,content) SELECT $3,id,content FROM removed RETURNING project_id AS id",
+      [id, version, randomUUID()],
     );
     if (!r.rows.length)
       throw new CmsError(409, "Project changed. Reload before deleting.");

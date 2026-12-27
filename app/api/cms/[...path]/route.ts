@@ -1,8 +1,10 @@
+import { readSettings, saveSettings } from "@/lib/cms/settings";
 import { cookies } from "next/headers";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 import { z } from "zod";
 import { database } from "@/lib/cms/database";
+import { isPreviewDeployment } from "@/lib/cms/deployment";
 import { CmsError } from "@/lib/cms/model";
 import { ProjectRepository } from "@/lib/cms/repository";
 import {
@@ -30,6 +32,12 @@ async function handler(
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   try {
+    if (
+      isPreviewDeployment() &&
+      process.env.PORTFOLIO_PREVIEW_WRITES !== "1" &&
+      request.method !== "GET"
+    )
+      throw new CmsError(403, "This preview is read-only.");
     const path = (await params).path;
     const jar = await cookies();
     const token = jar.get(cookieName)?.value;
@@ -71,6 +79,11 @@ async function handler(
         },
       });
     }
+    if (path[0] === "cv" && request.method === "GET") {
+      const result = await db.query("SELECT body FROM portfolio.documents WHERE active=true");
+      if(!result.rows.length) throw new CmsError(404, "No approved CV has been uploaded.");
+      return new Response(new Uint8Array(result.rows[0].body as Buffer),{headers:{"Content-Type":"application/pdf","Content-Disposition":"attachment; filename=\"mohammad-cv.pdf\"","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Security-Policy":"sandbox"}});
+    }
     await requireAdmin(db, token);
     if (request.method !== "GET") await throttle(db, "admin-writes", 200);
     if (path[0] === "session" && request.method === "GET")
@@ -80,6 +93,50 @@ async function handler(
         hash(token!),
       ]);
       jar.delete(cookieName);
+      return json({ ok: true });
+    }
+    if(path[0] === "cv" && request.method === "POST") {
+      if(request.headers.get("x-cv-approved")!=="true") throw new CmsError(400,"Review and approve this PDF before publishing.");
+      if(request.headers.get("content-type")!=="application/pdf") throw new CmsError(400,"Use a PDF document.");
+      const body=await boundedBody(request,2000000);
+      if(!body.subarray(0,5).equals(Buffer.from("%PDF-")) || !body.subarray(-1024).includes(Buffer.from("%%EOF")))throw new CmsError(400,"This is not a valid PDF document.");
+      await db.query("WITH previous AS (UPDATE portfolio.documents SET active=false WHERE active=true RETURNING id) INSERT INTO portfolio.documents(id,body,active) SELECT $1,$2,true FROM (SELECT count(*) FROM previous) old",[randomUUID(),body]);
+      return json({ok:true},201);
+    }
+    if (path[0] === "settings") {
+      if (request.method === "GET") return json(await readSettings(db));
+      if (request.method === "PUT") {
+        const input = z
+          .object({
+            content: z.unknown(),
+            version: z.number().int().nonnegative(),
+          })
+          .parse(JSON.parse((await boundedBody(request)).toString()));
+        return json(await saveSettings(db, input.content, input.version));
+      }
+    }
+    if (path[0] === "storage" && request.method === "GET") {
+      const result = await db.query(
+        "SELECT id,alt,octet_length(body) AS bytes FROM portfolio.media ORDER BY created_at DESC",
+      );
+      const budget=await db.query("SELECT bytes FROM portfolio.media_budget WHERE singleton=true");
+      return json({
+        limit: 50000000,
+        used: Number(budget.rows[0]?.bytes ?? 0),
+        media: result.rows,
+      });
+    }
+    if (path[0] === "media" && path[1] && request.method === "DELETE") {
+      const id = uuid.parse(path[1]);
+      const result = await db.query(
+        `DELETE FROM portfolio.media WHERE id=$1 AND NOT EXISTS (SELECT 1 FROM portfolio.projects WHERE content->>'image'=$2 OR EXISTS(SELECT 1 FROM jsonb_array_elements(content->'gallery') g WHERE g->>'url'=$2)) RETURNING id`,
+        [id, `/api/cms/media/${id}`],
+      );
+      if (!result.rows.length)
+        throw new CmsError(
+          409,
+          "Image is still attached to a project, or was already removed. Detach it and save first.",
+        );
       return json({ ok: true });
     }
     if (path[0] === "projects") {

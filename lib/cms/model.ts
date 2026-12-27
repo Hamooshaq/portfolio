@@ -20,8 +20,32 @@ const image = z
       /^\/(?:portfolio-artifacts|api\/cms\/media)\/[a-zA-Z0-9/_.,-]+$/.test(v),
     "Choose an uploaded image",
   );
+const translatedSchema = z
+  .object({
+    title: z.string().max(160).optional(),
+    label: z.string().max(180).default(""),
+    summary: z.string().max(600).default(""),
+    role: text.default(""),
+    status: text.default(""),
+    description: text.default(""),
+    problem: text.default(""),
+    solution: text.default(""),
+    features: lines.default([]),
+    architecture: lines.default([]),
+    decisions: lines.default([]),
+    evidence: text.default(""),
+    imageAlt: z.string().max(300).default(""),
+    seoTitle: z.string().max(160).default(""),
+    seoDescription: z.string().max(300).default(""),
+    galleryAlt: z.array(z.string().max(300)).max(12).default([]),
+  })
+  .strict();
 export const projectSchema = z
   .object({
+    translations: z
+      .object({ id: translatedSchema.optional() })
+      .strict()
+      .optional(),
     slug: z
       .string()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
@@ -75,4 +99,25 @@ export class CmsError extends Error {
   ) {
     super(message);
   }
+}
+
+export function missingTranslations(content: ProjectContent): string[] {
+  const id = content.translations?.id;
+  const required = ["label", "summary", "role", "imageAlt"] as const;
+  const missing = required.filter((k) => !id?.[k]?.trim()) as string[];
+  for (const k of [
+    "status",
+    "problem",
+    "solution",
+    "description",
+    "evidence",
+    "seoTitle",
+    "seoDescription",
+  ] as const)
+    if (content[k]?.trim() && !id?.[k]?.trim()) missing.push(k);
+  for (const k of ["features", "architecture", "decisions"] as const)
+    if (content[k].length && !id?.[k]?.length) missing.push(k);
+  if (content.gallery.some((_, i) => !id?.galleryAlt[i]?.trim()))
+    missing.push("gallery alt text");
+  return missing;
 }

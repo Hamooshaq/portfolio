@@ -197,3 +197,56 @@ test("media budget is enforced transactionally and decremented on removal", asyn
     await db.close();
   }
 });
+
+test("deletion preserves a recovery snapshot atomically", async () => {
+  const db = await setup();
+  try {
+    const repo = new ProjectRepository(db as unknown as Database);
+    const p = await repo.save(sample());
+    await repo.remove(p.id, p.version);
+    const backup = await db.query<{ content: unknown }>(
+      "SELECT content FROM portfolio.project_backups WHERE project_id=$1",
+      [p.id],
+    );
+    assert.deepEqual(backup.rows[0].content, p.content);
+  } finally {
+    await db.close();
+  }
+});
+
+test("bilingual settings use optimistic concurrency and reject unsafe URLs", async () => {
+  const { readSettings, saveSettings, defaultSettings } =
+    await import("../lib/cms/settings");
+  const db = await setup();
+  try {
+    const connection = db as unknown as Database;
+    assert.equal((await readSettings(connection)).version, 0);
+    const saved = await saveSettings(connection, defaultSettings, 0);
+    assert.equal(saved.version, 1);
+    await assert.rejects(
+      () => saveSettings(connection, defaultSettings, 0),
+      /another tab/,
+    );
+    await assert.rejects(() =>
+      saveSettings(
+        connection,
+        { ...defaultSettings, githubUrl: "javascript:alert(1)" },
+        1,
+      ),
+    );
+    await saveSettings(
+      connection,
+      {
+        ...defaultSettings,
+        en: { ...defaultSettings.en, headline: "Updated public headline" },
+      },
+      1,
+    );
+    assert.equal(
+      (await readSettings(connection)).content.en.headline,
+      "Updated public headline",
+    );
+  } finally {
+    await db.close();
+  }
+});

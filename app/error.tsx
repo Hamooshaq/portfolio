@@ -1,22 +1,23 @@
 "use client";
 import Link from "next/link";
+import {useLocale} from "@/lib/i18n/context";
 export default function ErrorPage({ reset }: { reset: () => void }) {
+  const {t,href}=useLocale();
   return (
     <main className="content-width case-study">
-      <p className="eyebrow">TEMPORARILY UNAVAILABLE</p>
-      <h1>The project library is taking a moment.</h1>
+      <p className="eyebrow">{t("TEMPORARILY UNAVAILABLE","SEMENTARA TIDAK TERSEDIA")}</p>
+      <h1>{t("Projects are temporarily unavailable.","Daftar proyek sementara tidak tersedia.")}</h1>
       <p className="case-lead">
-        Please try again shortly. You can still contact me directly about your
-        project.
+        {t("Please try again shortly or contact me directly about your project.","Silakan coba lagi sebentar atau hubungi saya untuk mendiskusikan proyek Anda.")}
       </p>
       <div className="case-links">
         <button className="primary-action" onClick={reset}>
-          Try again
+          {t("Try again","Coba lagi")}
         </button>
         <a className="text-action" href="mailto:mohishaaqq@gmail.com">
-          Contact Mohammad ↗
+          {t("Contact Mohammad","Hubungi Mohammad")} ↗
         </a>
-        <Link href="/resume">View resume</Link>
+        <Link href={href("/resume")}>{t("View resume","Lihat CV")}</Link>
       </div>
     </main>
   );

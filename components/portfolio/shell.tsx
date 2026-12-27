@@ -1,17 +1,29 @@
+"use client";
+import { useLocale } from "@/lib/i18n/context";
 import Link from "next/link";
+import { PortfolioMotion } from "./motion";
 import { SiteHeader } from "@/components/layout/site-header";
-import { siteConfig } from "@/config/site";
+import { useSiteSettings } from "./settings-context";
 export function PortfolioShell({ children }: { children: React.ReactNode }) {
+  const { t, href } = useLocale();
+  const siteConfig = useSiteSettings();
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {t("Skip to content", "Langsung ke konten")}
       </a>
       <SiteHeader />
+      <PortfolioMotion />
       <main id="main-content">{children}</main>
       <footer className="portfolio-footer">
-        <Link href="/">
-          Mohammad<span>Software, built with purpose.</span>
+        <Link href={href("/")}>
+          Mohammad
+          <span>
+            {t(
+              "Websites, applications and applied AI.",
+              "Website, aplikasi, dan penerapan AI.",
+            )}
+          </span>
         </Link>
         <div>
           <a href={siteConfig.githubUrl}>GitHub ↗</a>
@@ -24,30 +36,38 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   );
 }
 export function ContactSection() {
+  const { t } = useLocale();
+  const siteConfig = useSiteSettings();
   return (
     <section id="contact" className="contact-section">
       <div className="content-width">
-        <p className="eyebrow">LET’S BUILD SOMETHING USEFUL</p>
+        <p className="eyebrow">
+          {t("LET’S TALK ABOUT THE WORK", "MULAI DARI KEBUTUHAN ANDA")}
+        </p>
         <h2>
-          Have a project in mind?
+          {t("What do you need", "Apa yang ingin")}
           <br />
-          <em>Let’s talk.</em>
+          <em>{t("to build?", "Anda bangun?")}</em>
         </h2>
         <div className="contact-bottom">
           <p>
-            Open to freelance projects, remote contracts,
-            <br />
-            agency partnerships, and software engineering roles.
+            {t(
+              "A website, an internal tool, or an extra developer for your team. Tell me what you need and we can discuss the scope.",
+              "Website, aplikasi operasional, atau tambahan developer untuk tim Anda. Ceritakan kebutuhannya, lalu kita bahas lingkup pekerjaannya.",
+            )}
           </p>
           <a
             className="contact-email"
-            href={`mailto:${siteConfig.email}?subject=Let%E2%80%99s%20discuss%20a%20project`}
+            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(t("Project discussion", "Diskusi proyek"))}`}
           >
             {siteConfig.email} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <p className="contact-note">
-          Tell me what you’re building, the scope, and your timeline.
+          {t(
+            "Include the problem, any existing system, and your preferred timeline. Recruiters are welcome to get in touch too.",
+            "Sertakan masalah yang ingin diselesaikan, sistem yang sudah ada, dan perkiraan jadwal. Saya juga terbuka untuk diskusi peluang kerja.",
+          )}
         </p>
       </div>
     </section>

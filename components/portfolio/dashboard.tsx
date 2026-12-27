@@ -1,6 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { TranslationEditor } from "./translation-editor";
+import { SiteSettingsEditor } from "./site-settings-editor";
+import {CvUpload} from "./cv-upload";
+import { MediaLibrary } from "./media-library";
+import { BackupTools } from "./backup-tools";
 import Link from "next/link";
 import type { ManagedProject, ProjectContent } from "@/lib/cms/model";
 const blank: ProjectContent = {
@@ -121,7 +126,24 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
     key: K,
     value: ProjectContent[K],
   ) {
-    setContent((c) => (c ? { ...c, [key]: value } : c));
+    setContent((c) => {
+      if (!c) return c;
+      if (key === "gallery" && c.translations?.id) {
+        const gallery = value as ProjectContent["gallery"];
+        const galleryAlt = gallery.map(
+          (image) =>
+            c.translations?.id?.galleryAlt[
+              c.gallery.findIndex((old) => old.url === image.url)
+            ] ?? "",
+        );
+        return {
+          ...c,
+          gallery,
+          translations: { id: { ...c.translations.id, galleryAlt } },
+        };
+      }
+      return { ...c, [key]: value };
+    });
     setDirty(true);
   }
   async function run(action: () => Promise<void>) {
@@ -250,6 +272,10 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
         {[
           ["All projects", rows.length],
           [
+            "Archived",
+            rows.filter((p) => p.content.visibility === "archived").length,
+          ],
+          [
             "Published",
             rows.filter((p) => p.content.visibility === "published").length,
           ],
@@ -280,6 +306,9 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
           {error}
         </p>
       )}
+      <BackupTools projects={rows} onComplete={refresh} />
+      <SiteSettingsEditor />
+      <MediaLibrary /><CvUpload/>
       <div className="cms-columns">
         <aside>
           <div className="cms-list-head">
@@ -385,25 +414,37 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
               </div>
               <fieldset disabled={busy}>
                 <legend>01 / Project story</legend>
-                {fields.map(([key, label, multiline]) => (
-                  <label key={key}>
-                    {label}
-                    {multiline ? (
-                      <textarea
-                        rows={3}
-                        value={String(content[key] ?? "")}
-                        onChange={(e) => change(key, e.target.value as never)}
-                        maxLength={12000}
-                      />
-                    ) : (
-                      <input
-                        value={String(content[key] ?? "")}
-                        onChange={(e) => change(key, e.target.value as never)}
-                        required={["title", "slug", "label"].includes(key)}
-                      />
-                    )}
-                  </label>
-                ))}
+                {fields
+                  .filter(([key]) =>
+                    [
+                      "title",
+                      "slug",
+                      "label",
+                      "summary",
+                      "role",
+                      "demo",
+                      "source",
+                    ].includes(key),
+                  )
+                  .map(([key, label, multiline]) => (
+                    <label key={key}>
+                      {label}
+                      {multiline ? (
+                        <textarea
+                          rows={3}
+                          value={String(content[key] ?? "")}
+                          onChange={(e) => change(key, e.target.value as never)}
+                          maxLength={12000}
+                        />
+                      ) : (
+                        <input
+                          value={String(content[key] ?? "")}
+                          onChange={(e) => change(key, e.target.value as never)}
+                          required={["title", "slug", "label"].includes(key)}
+                        />
+                      )}
+                    </label>
+                  ))}
                 <label>
                   Project type
                   <select
@@ -451,18 +492,57 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                     Featured on the portfolio
                   </label>
                 </div>
-                {lists.map(([key, label]) => (
-                  <label key={key}>
-                    {label} <small>One item per line</small>
-                    <textarea
-                      rows={4}
-                      value={(content[key] as string[]).join("\n")}
-                      onChange={(e) =>
-                        change(key, e.target.value.split("\n") as never)
-                      }
-                    />
-                  </label>
-                ))}
+                <details>
+                  <summary>Advanced case study & SEO (optional)</summary>
+                  {fields
+                    .filter(
+                      ([key]) =>
+                        ![
+                          "title",
+                          "slug",
+                          "label",
+                          "summary",
+                          "role",
+                          "demo",
+                          "source",
+                        ].includes(key),
+                    )
+                    .map(([key, label, multiline]) => (
+                      <label key={key}>
+                        {label}
+                        {multiline ? (
+                          <textarea
+                            rows={3}
+                            value={String(content[key] ?? "")}
+                            onChange={(e) =>
+                              change(key, e.target.value as never)
+                            }
+                            maxLength={12000}
+                          />
+                        ) : (
+                          <input
+                            value={String(content[key] ?? "")}
+                            onChange={(e) =>
+                              change(key, e.target.value as never)
+                            }
+                            required={["title", "slug", "label"].includes(key)}
+                          />
+                        )}
+                      </label>
+                    ))}
+                  {lists.map(([key, label]) => (
+                    <label key={key}>
+                      {label} <small>One item per line</small>
+                      <textarea
+                        rows={4}
+                        value={(content[key] as string[]).join("\n")}
+                        onChange={(e) =>
+                          change(key, e.target.value.split("\n") as never)
+                        }
+                      />
+                    </label>
+                  ))}
+                </details>
               </fieldset>
               <fieldset disabled={busy}>
                 <legend>02 / Screenshots</legend>
@@ -484,28 +564,35 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                   Upload screenshot
                   <input
                     type="file"
+                    multiple
                     accept="image/png,image/jpeg,image/webp"
                     disabled={!uploadAlt.trim()}
                     onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
+                      const files = Array.from(e.target.files ?? []);
+                      if (!files.length) return;
                       e.target.value = "";
                       void run(async () => {
-                        if (file.size > 4000000)
-                          throw new Error("Choose an image under 4 MB.");
-                        if (content.gallery.length >= 12)
+                        const gallery = [...content.gallery];
+                        if (gallery.length + files.length > 12)
                           throw new Error("Maximum 12 gallery images.");
-                        const res = await fetch("/api/cms/media", {
-                          method: "POST",
-                          headers: {
-                            "Content-Type": file.type,
-                            "X-Image-Alt": encodeURIComponent(uploadAlt),
-                          },
-                          body: file,
-                        });
-                        const data = await res.json();
-                        if (!res.ok) throw new Error(data.error);
-                        change("gallery", [...content.gallery, data]);
+                        for (const file of files) {
+                          if (file.size > 4000000)
+                            throw new Error("Choose an image under 4 MB.");
+                          if (content.gallery.length >= 12)
+                            throw new Error("Maximum 12 gallery images.");
+                          const res = await fetch("/api/cms/media", {
+                            method: "POST",
+                            headers: {
+                              "Content-Type": file.type,
+                              "X-Image-Alt": encodeURIComponent(uploadAlt),
+                            },
+                            body: file,
+                          });
+                          const data = await res.json();
+                          if (!res.ok) throw new Error(data.error);
+                          gallery.push(data);
+                          change("gallery", [...gallery]);
+                        }
                         setUploadAlt("");
                         setMessage(
                           "Screenshot uploaded. Save the project to attach it.",
@@ -524,6 +611,15 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                       unoptimized
                     />
                     <p>Current cover</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        change("image", "");
+                        change("imageAlt", "");
+                      }}
+                    >
+                      Remove cover
+                    </button>
                   </div>
                 )}
                 <label>
@@ -604,6 +700,13 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                   ))}
                 </div>
               </fieldset>
+              <TranslationEditor
+                content={content}
+                onChange={(next) => {
+                  setContent(next);
+                  setDirty(true);
+                }}
+              />
               <div className="cms-actions cms-save">
                 <button disabled={busy}>
                   {busy ? "Saving…" : "Save changes"}
@@ -614,7 +717,7 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Preview saved version ↗
+                    Preview English ↗
                   </a>
                 )}
                 <button
@@ -646,6 +749,15 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                   </button>
                 )}
               </div>
+              {selected && (
+                <a
+                  href={`/dashboard/preview/${selected.id}?lang=id`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Preview Indonesian ↗
+                </a>
+              )}
               <p className="cms-muted">
                 Save before previewing or publishing. Published edits appear
                 immediately after saving.
@@ -704,7 +816,7 @@ export function Dashboard({ authenticated }: { authenticated: boolean }) {
                     onClick={() => {
                       if (
                         confirm(
-                          `Permanently delete “${content.title}”? This cannot be undone.`,
+                          `Permanently delete “${content.title}”? A recovery copy will be retained in the database.`,
                         )
                       )
                         void run(async () => {

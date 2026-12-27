@@ -51,3 +51,11 @@ output/
 .cms-test/
 
 *.tsbuildinfo
+
+.next-revision/
+
+.next-revision-build/
+
+# Netlify local build and deployment metadata
+.netlify/
+deploy/deepfake-space/deepfake-detection/

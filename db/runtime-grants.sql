@@ -7,3 +7,7 @@ GRANT SELECT, INSERT, DELETE ON portfolio.media TO portfolio_app;
 GRANT SELECT, UPDATE ON portfolio.media_budget TO portfolio_app;
 GRANT EXECUTE ON FUNCTION portfolio.enforce_media_budget() TO portfolio_app;
 -- No CREATE, ALTER, DROP, ownership, superuser or access to other application databases.
+
+GRANT SELECT, INSERT, UPDATE ON portfolio.settings TO portfolio_app;
+GRANT SELECT, INSERT ON portfolio.project_backups TO portfolio_app;
+GRANT SELECT, INSERT, UPDATE ON portfolio.documents TO portfolio_app;

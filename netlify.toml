@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Credentials and deployment target must be scoped in the Netlify dashboard.
+# No production database credentials in Deploy Previews or Branch Deploys.
+
+[[headers]]
+  for = "/portfolio-artifacts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/resume-mohammad.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

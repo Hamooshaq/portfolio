@@ -1,5 +1,7 @@
+import { projectTranslations } from "./project-translations";
 export type Category = "full-stack" | "ai" | "business";
 export interface PortfolioProject {
+  translations?: { id?: ProjectTranslation };
   projectType?: "business" | "demonstration" | "personal" | "academic";
   description?: string;
   period?: string;
@@ -26,7 +28,27 @@ export interface PortfolioProject {
   source?: string;
   demo?: string;
 }
-export const portfolioProjects: PortfolioProject[] = [
+export type ProjectTranslation = Partial<
+  Pick<
+    PortfolioProject,
+    | "title"
+    | "label"
+    | "summary"
+    | "role"
+    | "status"
+    | "description"
+    | "problem"
+    | "solution"
+    | "features"
+    | "architecture"
+    | "decisions"
+    | "evidence"
+    | "imageAlt"
+    | "seoTitle"
+    | "seoDescription"
+  >
+> & { galleryAlt?: string[] };
+const initialProjects: PortfolioProject[] = [
   {
     role: "Co-founder \u00b7 web and technical development",
     projectType: "business",
@@ -76,7 +98,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Keep preview environments read-only and avoid representing archived editorial content as current stock.",
     ],
     evidence:
-      "Source verified at 61b8352, including CMS, role checks, preview protection and Neon media upload integration. The owner reports 23 passing tests and zero dependency vulnerabilities; those application checks were not rerun during this portfolio-only task. Live admin and customer records were not modified.",
+      "A real brand website with a private editorial workflow. The public archive presents collections and campaigns; it does not claim live inventory or a shopping checkout.",
     demo: "https://wessky-co-archive.netlify.app",
     source: "https://github.com/Hamooshaq/wessky-co-archive",
     image: "/portfolio-artifacts/commercial/wessky-desktop.webp",
@@ -124,7 +146,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Offer role switching only within synthetic private demo workspaces; no real payments or production accounts.",
     ],
     evidence:
-      "Source and architecture inspected at 57b784a. Vercel reports the production deployment Ready and aliases it to workbase-agency.vercel.app. The README distinguishes synthetic demo authentication from production account management; no commercial usage or revenue results are claimed.",
+      "Try the agency workflow with synthetic demo data. Role switching belongs to the isolated demonstration; invoices do not collect real payments.",
     demo: "https://workbase-agency.vercel.app",
     source: "https://github.com/Hamooshaq/workbase-agency",
     image: "/portfolio-artifacts/commercial/workbase-desktop.webp",
@@ -172,7 +194,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Use a separate synthetic workspace per visitor; a demo booking is not a real reservation.",
     ],
     evidence:
-      "V4 source verified at 95027b2. The owner previously verified live booking and workspace isolation, with automated coverage for concurrency, reschedule rollback, timezone conversion and database failure. Those backend tests were not rerun against the showcased application in this portfolio-only task.",
+      "Bookings are saved inside a visitor-specific demonstration workspace. The demo illustrates availability and scheduling; it does not book a real appointment.",
     demo: "https://reserva-booking-omega.vercel.app",
     source: "https://github.com/Hamooshaq/reserva-booking",
     image: "/portfolio-artifacts/commercial/reserva-desktop.webp",
@@ -220,7 +242,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Do not imply that demonstration inquiries are delivered as real email.",
     ],
     evidence:
-      "Source verified at d3089ff and the correct production site loaded in a real browser. GitHub-triggered deployment was previously verified by the owner. FORMA is a portfolio demonstration, not a paid architecture client engagement.",
+      "An independent architecture-studio demonstration. The inquiry form prepares a downloadable brief; it does not send an email.",
     demo: "https://forma-studio-demo-theta.vercel.app",
     source: "https://github.com/Hamooshaq/forma-studio",
     image: "/portfolio-artifacts/commercial/forma-desktop.webp",
@@ -457,6 +479,48 @@ export const portfolioProjects: PortfolioProject[] = [
     imageAlt: "Existing model evaluation plot",
   },
 ];
+const internalScreenshots: Record<
+  string,
+  { image: string; gallery: { url: string; alt: string }[] }
+> = {
+  workbase: {
+    image: "/portfolio-artifacts/commercial/workbase-overview.webp",
+    gallery: [
+      {
+        url: "/portfolio-artifacts/commercial/workbase-projects.webp",
+        alt: "WORKBASE projects with synthetic agency clients",
+      },
+      {
+        url: "/portfolio-artifacts/commercial/workbase-tasks.webp",
+        alt: "WORKBASE task board showing assignment and delivery status",
+      },
+      {
+        url: "/portfolio-artifacts/commercial/workbase-invoices.webp",
+        alt: "WORKBASE invoices with simulated payment data",
+      },
+    ],
+  },
+  reserva: {
+    image: "/portfolio-artifacts/commercial/reserva-overview.webp",
+    gallery: [
+      {
+        url: "/portfolio-artifacts/commercial/reserva-calendar.webp",
+        alt: "RESERVA booking calendar in a private synthetic workspace",
+      },
+      {
+        url: "/portfolio-artifacts/commercial/reserva-calendar-mobile.webp",
+        alt: "RESERVA calendar on mobile",
+      },
+    ],
+  },
+};
+export const portfolioProjects: PortfolioProject[] = initialProjects
+  .filter((p) => p.slug !== "kopi-rute")
+  .map((p) => ({
+    ...p,
+    ...internalScreenshots[p.slug],
+    translations: { id: projectTranslations[p.slug] },
+  }));
 export const services = [
   {
     title: "Websites & frontends",

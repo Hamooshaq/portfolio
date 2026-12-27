@@ -8,7 +8,7 @@ import type { Database } from "./database";
 export async function localTestDatabase(): Promise<Database> {
   if (process.env.NODE_ENV === "production")
     throw new Error("Local test storage is prohibited in production.");
-  const db = new PGlite(".cms-test");
+  const db = new PGlite(process.env.PORTFOLIO_TEST_DATA_DIR || ".cms-test");
   await db.exec(await readFile("db/portfolio.sql", "utf8"));
   for (const [i, p] of portfolioProjects.entries())
     await db.query(
